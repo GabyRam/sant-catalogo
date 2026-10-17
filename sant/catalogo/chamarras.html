@@ -28,43 +28,39 @@
 <body>
 
     <!-- NAVBAR -->
-    <nav class="navbar bg-white sticky-top shadow-sm">
-        <div class="container">
+    <!-- NAVBAR -->
+    <nav class="navbar sant-header sticky-top bg-white shadow-sm">
+        <div class="sant-header-inner">
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCatalogo">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+            <a class="navbar-brand" href="../nueva-coleccion.html">
+                <img src="../images/logos/LOGO SANT_BLACK.png"
+                    alt="SANT Activewear"
+                    class="logo-img">
+            </a>
 
-            <div class="navbar-logos">
-                <a class="navbar-brand" href="../nueva-coleccion.html">
-                    <img src="../images/logos/LOGO SANT_BLACK.png" alt="SANT Activewear" class="logo-img">
-                </a>
-            </div>
+            <ul class="sant-menu-horizontal">
+                <li><a class="nav-link nav-nueva-coleccion" href="../nueva-coleccion.html">Lo nuevo</a></li>
+                <li><a class="nav-link" href="bikers.html">Bikers</a></li>
+                <li><a class="nav-link" href="calcetas.html">Calcetas</a></li>
+                <li><a class="nav-link" href="chamarras.html">Chamarras</a></li>
+                <li><a class="nav-link" href="crop-tops.html">Crop Tops</a></li>
+                <li><a class="nav-link" href="falda-teniss.html">Falda Tenis</a></li>
+                <li><a class="nav-link" href="jumper.html">Jumper</a></li>
+                <li><a class="nav-link" href="leggings.html">Leggings</a></li>
+                <li><a class="nav-link" href="playeras.html">Playeras</a></li>
+                <li><a class="nav-link" href="shorts.html">Shorts</a></li>
+                <li><a class="nav-link" href="tops.html">Tops</a></li>
+                <li><a class="nav-link" href="vestidos.html">Vestidos</a></li>
+                <li><a class="nav-link" href="../nosotros.html">Nosotros</a></li>
+                <li><a class="nav-link" href="../nosotros.html#contacto">Contacto</a></li>
+            </ul>
 
-            <button class="carrito-navbar-btn" onclick="toggleCarrito()">
-                <img src="../images/carrito.png" alt="Carrito">
+            <button class="carrito-navbar-btn"
+                    onclick="toggleCarrito()"
+                    aria-label="Abrir carrito">
+                <img src="../images/carrito.png" alt="">
                 <span class="carrito-badge" id="carritoBadge">0</span>
             </button>
-
-            <div class="collapse navbar-collapse" id="navbarCatalogo">
-                <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link nav-nueva-coleccion" href="../nueva-coleccion.html">✦ Lo nuevo ✦</a></li>
-                    <li class="nav-item"><a class="nav-link" href="bikers.html">Bikers</a></li>
-                    <li class="nav-item"><a class="nav-link" href="calcetas.html">Calcetas</a></li>
-                    <li class="nav-item"><a class="nav-link" href="chamarras.html">Chamarras</a></li>
-                    <li class="nav-item"><a class="nav-link" href="crop-tops.html">Crop Tops</a></li>
-                    <li class="nav-item"><a class="nav-link" href="falda-teniss.html">Falda Tenis</a></li>
-                    <li class="nav-item"><a class="nav-link" href="jumper.html">Jumper</a></li>
-                    <li class="nav-item"><a class="nav-link" href="leggings.html">Leggings</a></li>
-                    <li class="nav-item"><a class="nav-link" href="pantalon-yoga.html">Pantalón Yoga</a></li>
-                    <li class="nav-item"><a class="nav-link" href="playeras.html">Playeras</a></li>
-                    <li class="nav-item"><a class="nav-link" href="shorts.html">Shorts</a></li>
-                    <li class="nav-item"><a class="nav-link" href="tops.html">Tops</a></li>
-                    <li class="nav-item"><a class="nav-link" href="vestidos.html">Vestidos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="../nosotros.html">Nosotros</a></li>
-                    <li class="nav-item"><a class="nav-link" href="../nosotros.html#contacto">Contacto</a></li>
-                </ul>
-            </div>
 
         </div>
     </nav>
@@ -88,9 +84,65 @@
     <section id="chamarras" class="container py-5">
         <h2 class="text-center mb-5">Chamarras</h2>
         <div class="row g-4">
-
             <div class="col-12 col-md-6 col-lg-4">
                 <div class="card producto border-0 producto-nuevo">
+    
+                    <!-- Galería de 3 imágenes: desliza en móvil, hover en desktop -->
+                    <!-- Sin flechas ni puntos — usa el mismo ícono del dedito que los tops -->
+                    <div class="producto-img tiene-galeria"
+                         id="galeria-chamarra-corta"
+                         data-imagenes='[
+                             "../images/chamarras/sudadera-corta-negra.jpg",
+                             "../images/chamarras/sudadera-corta-negra-espalda.jpg",
+                             "../images/chamarras/sudadera-corta-negra-interior.jpg"
+                         ]'>
+                        <img class="card-img-top" src="../images/chamarras/sudadera-corta-negra.jpg"
+                            alt="Chamarra corta negra">
+                    </div>
+    
+                    <div class="card-body">
+                        <!-- <p class="ultimas-piezas"><strong>Preventa</strong></p> -->
+    
+                        <h5>Sudadera Corta</h5>
+    
+                        <p class="precio" data-nombre="Sudadera Corta"></p>
+    
+                        <p class="descripcion">
+                            Corte oversize crop · Medio cierre frontal · Interior afelpado
+                        </p>
+    
+                        <p><strong>Tallas:</strong> CH - L</p>
+    
+                        <!-- Selectores de color -->
+                        <div class="colores">
+                            <span class="color negro" title="Negro" role="button" tabindex="0"
+                                aria-label="Seleccionar color negro"
+                                onclick="cambiarGaleriaSwipe('galeria-chamarra-corta', [
+                                    '../images/chamarras/sudadera-corta-negra.jpg',
+                                    '../images/chamarras/sudadera-corta-negra-espalda.jpg',
+                                    '../images/chamarras/sudadera-corta-negra-interior.jpg'
+                                ])"></span>
+    
+                            <span class="color blanco" title="Blanco" role="button" tabindex="0"
+                                aria-label="Seleccionar color blanco"
+                                onclick="cambiarGaleriaSwipe('galeria-chamarra-corta', [
+                                    '../images/chamarras/sudadera-corta-blanca.jpg',
+                                    '../images/chamarras/sudadera-corta-blanca-espalda.jpg',
+                                    '../images/chamarras/sudadera-corta-blanca-interior.jpg'
+                                ])"></span>
+                        </div>
+    
+                        <!-- Carrito -->
+                        <button class="btn-agregar-carrito" onclick="abrirModal('Sudadera Corta', 'SUDPO-001',
+                                        ['CH','M','L'],[{nombre:'Negro',bg:'#000000'},{nombre:'Blanco',bg:'#FFFFFF'}])">
+                            + Agregar al carrito
+                        </button>
+                    </div>
+                </div>
+                </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card producto border-0">
                     <div class="producto-img">
                         <img id="chamarra4" src="../images/chamarras/chamarra-basica-azul-rey.jpg" class="img-frente"
                             alt="Chamarra Básica azul rey">
@@ -104,24 +156,21 @@
                             el movimiento · Medio cierre frontal</p>
                         <p><strong>Tallas:</strong> CH - XL</p>
                         <div class="colores">
-                            <!-- <span class="color negro"
-                                onclick="cambiarImagen('chamarra4','../images/chamarras/chamarra-basica-negra.jpg', '../images/chamarras/chamarra-basica-negra-detalle.jpg')"></span> -->
+                            <span class="color negro"
+                                onclick="cambiarImagen('chamarra4','../images/chamarras/chamarra-basica-negra.jpg', '../images/chamarras/chamarra-basica-negra-cierre.jpg')"></span>
+                            <span class="color azul-marino"
+                                onclick="cambiarImagen('chamarra4','../images/chamarras/chamarra-basica-azul-marino.jpg', '../images/chamarras/chamarra-basica-azul-marino-cierre.jpg')"></span>
                             <span class="color azul-rey"
-                                onclick="cambiarImagen('chamarra4','../images/chamarras/chamarra-basica-azul-rey.jpg')"></span>
-                            <!-- <span class="color cafe"
-                                onclick="cambiarImagen('chamarra4','../images/chamarras/chamarra-basica-cafe.jpg', '../images/chamarras/chamarra-basica-cafe-detalle.jpg')"></span> -->
+                                onclick="cambiarImagen('chamarra4','../images/chamarras/chamarra-basica-azul-rey.jpg', '../images/chamarras/chamarra-basica-azul-rey-cierre.jpg')"></span>
                         </div>
-                        <!-- <button class="btn-agregar-carrito"
-                            onclick="abrirModal('Chamarra Básica','JACKETKW-001',['CH','M','L','XL'],[{nombre:'Negro',bg:'#000000'},{nombre:'Azul Marino',bg:'#2a385b'},{nombre:'Café',bg:'#6F4E37'}])">+
-                            Agregar al carrito</button> -->
                         <button class="btn-agregar-carrito"
-                            onclick="abrirModal('Chamarra Básica','JACKETKW-001',['CH','M','L','XL'],[{nombre:'Azul Rey',bg:'#214BD1'}])">+
+                            onclick="abrirModal('Chamarra Básica','JACKETKW-001',['CH','M','L','XL'],[{nombre:'Negro',bg:'#000000'},{nombre:'Azul Marino',bg:'#394869'},{nombre:'Azul rey',bg:'#214BD1'}])">+
                             Agregar al carrito</button>
                     </div>
                 </div>
             </div>
 
-            <div class="col-12 col-md-6 col-lg-4">
+            <!-- <div class="col-12 col-md-6 col-lg-4">
                 <div class="card producto border-0">
                     <img id="chamarra1" src="../images/chamarras/chamarra-negra.jpg" class="card-img-top"
                         alt="Chamarra negra">
@@ -143,7 +192,7 @@
                             Agregar al carrito</button>
                     </div>
                 </div>
-            </div>
+            </div> -->
 
             <div class="col-12 col-md-6 col-lg-4">
                 <div class="card producto border-0">
@@ -171,7 +220,7 @@
                 </div>
             </div>
 
-            <div class="col-12 col-md-6 col-lg-4">
+            <!-- <div class="col-12 col-md-6 col-lg-4">
                 <div class="card producto border-0">
                     <img id="chamarra3" src="../images/chamarras/chamarra-polar-negra.jpg" class="card-img-top"
                         alt="Chamarra polar">
@@ -193,7 +242,7 @@
                             Agregar al carrito</button>
                     </div>
                 </div>
-            </div>
+            </div> -->
         </div>
     </section>
 
@@ -583,7 +632,7 @@
 
     <script>
         window.addEventListener('scroll', () => {
-            const navbar = document.querySelector('.navbar');
+            const navbar = document.querySelector('.sant-header');
 
             if (window.scrollY > 40) {
                 navbar.classList.add('shrink');

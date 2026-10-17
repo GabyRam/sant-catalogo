@@ -6,8 +6,8 @@
 .hero-collage {
     position: relative;
     width: 100%;
-    height: 70vh;
-    min-height: 420px;
+    height: 50vh;
+    min-height: 10px;
     overflow: hidden;
     background: #e8e4df;
 }
@@ -185,8 +185,8 @@
 /* ── Responsive ── */
 @media (max-width: 640px) {
     .hero-collage {
-        height: 65vh;
-        min-height: 380px;
+        height: 35vh;
+        min-height: 50px;
     }
 
     .hero-overlay {

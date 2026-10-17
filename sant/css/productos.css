@@ -121,12 +121,16 @@
     background: black;
 }
 
+.blanco-crop {
+    background: #EAE6FD;
+}
+
 .blanco {
     background: white;
 }
 
 .azul {
-    background: #adc1f4;
+    background: #ADC1F3;
 }
 
 .azul-calceta {
@@ -157,12 +161,12 @@
     background: #60606c;
 }
 
-.gris-short {
-    background: #b4b1ac;
+.gris-claro {
+    background: #9F9FA9;
 }
 
 .lavanda {
-    background: #A799BC;
+    background: #8B85A8;
 }
 
 .verde-jade {
@@ -538,4 +542,80 @@
         box-shadow: 0 0 0 0 rgba(195, 170, 163, 0);
         transform: scale(1);
     }
+}
+
+/* Galería reutilizable de productos */
+.galeria-producto {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #f8f7f5;
+}
+
+.galeria-producto-imagen {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.galeria-producto-flecha {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    color: #111;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+.galeria-producto-flecha.anterior {
+    left: 10px;
+}
+
+.galeria-producto-flecha.siguiente {
+    right: 10px;
+}
+
+.galeria-producto-flecha[hidden],
+.galeria-producto-puntos[hidden] {
+    display: internal;
+}
+
+.galeria-producto-puntos {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    z-index: 2;
+    pointer-events: none; /* no bloquea el hover del producto */
+}
+
+.galeria-producto-punto {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.65);
+    cursor: pointer;
+    pointer-events: auto; /* los puntos sí son clickeables */
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.galeria-producto-punto[aria-current="true"] {
+    background: #fff;
+    transform: scale(1.25);
 }

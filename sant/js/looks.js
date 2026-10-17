@@ -1037,7 +1037,7 @@ function moverInsp(id, dir) {
 window.scrollTo({ top: 0 });
 
 window.addEventListener('scroll', () => {
-    const navbar = document.querySelector('.navbar');
+    const navbar = document.querySelector('.sant-header');
     if (!navbar) return;
     if (window.scrollY > 40) navbar.classList.add('shrink');
     else navbar.classList.remove('shrink');

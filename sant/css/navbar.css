@@ -76,31 +76,126 @@
 
 /* CENTRAR LOGO REAL */
 .navbar-brand {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 100%;
+    /* transform: translateX(-50%); */
     margin: 0;
 }
 
-/* ── Alineación del menú ── */
-#navbarCatalogo .navbar-nav {
-    align-items: flex-start;
+/* HEADER COMPLETO EN UNA SOLA LÍNEA */
+.sant-header {
+    position: sticky;
+    top: 0;
+    z-index: 290;
+    padding: 8px 18px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(12px);
 }
 
-#navbarCatalogo .nav-link {
-    text-align: left;
+.sant-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    width: 100%;
 }
 
-/* ── Link "Lo nuevo" animado ── */
-.nav-nueva-coleccion {
-    position: relative;
+/* LOGO */
+.sant-header .navbar-brand {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+    line-height: 0;
+}
+
+.sant-header .logo-img {
+    display: block;
+    width: auto;
+    height: 48px;
+}
+
+/* CATEGORÍAS EN UNA SOLA FILA */
+.sant-menu-horizontal {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 1.2vw, 20px);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    white-space: nowrap;
+}
+
+.sant-menu-horizontal li {
+    flex: 0 0 auto;
+}
+
+.sant-menu-horizontal .nav-link {
+    padding: 8px 0;
+    color: #111;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
     font-weight: 500;
-    color: #9e4b55 !important;
-    animation: navBrillo 2.5s ease-in-out infinite;
+    white-space: nowrap;
+    text-decoration: none;
 }
 
-@keyframes navBrillo {
-    0%   { opacity: 1; }
-    50%  { opacity: 0.5; }
-    100% { opacity: 1; }
+.sant-menu-horizontal .nav-link:hover {
+    color: #777;
+}
+
+/* LO NUEVO */
+.sant-menu-horizontal .nav-nueva-coleccion {
+    color: #9e4b55 !important;
+    font-weight: 600;
+}
+
+/* CARRITO */
+.sant-header .carrito-navbar-btn {
+    position: relative;
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+/* TABLETS Y PANTALLAS MÁS PEQUEÑAS:
+   se conserva una sola fila y se puede desplazar horizontalmente */
+@media (max-width: 1200px) {
+    .sant-header-inner {
+        gap: 16px;
+    }
+
+    .sant-menu-horizontal {
+        justify-content: flex-start;
+        gap: 18px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .sant-menu-horizontal::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .sant-header {
+        padding: 8px 12px;
+    }
+
+    .sant-header-inner {
+        gap: 14px;
+    }
+
+    .sant-header .logo-img {
+        height: 36px;
+    }
+
+    .sant-menu-horizontal {
+        gap: 16px;
+    }
+
+    .sant-menu-horizontal .nav-link {
+        font-size: 10px;
+    }
 }

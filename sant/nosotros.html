@@ -27,38 +27,38 @@
 <body>
 
     <!-- NAVBAR -->
-    <nav class="navbar bg-white sticky-top shadow-sm">
-        <div class="container">
+    <nav class="navbar sant-header sticky-top bg-white shadow-sm">
+        <div class="sant-header-inner">
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCatalogo">
-                <span class="navbar-toggler-icon"></span>
+            <a class="navbar-brand" href="../nueva-coleccion.html">
+                <img src="../images/logos/LOGO SANT_BLACK.png"
+                    alt="SANT Activewear"
+                    class="logo-img">
+            </a>
+
+            <ul class="sant-menu-horizontal">
+                <li><a class="nav-link nav-nueva-coleccion" href="../nueva-coleccion.html">Lo nuevo</a></li>
+                <li><a class="nav-link" href="catalogo/bikers.html">Bikers</a></li>
+                <li><a class="nav-link" href="catalogo/calcetas.html">Calcetas</a></li>
+                <li><a class="nav-link" href="catalogo/chamarras.html">Chamarras</a></li>
+                <li><a class="nav-link" href="catalogo/crop-tops.html">Crop Tops</a></li>
+                <li><a class="nav-link" href="catalogo/falda-teniss.html">Falda Tenis</a></li>
+                <li><a class="nav-link" href="catalogo/jumper.html">Jumper</a></li>
+                <li><a class="nav-link" href="catalogo/leggings.html">Leggings</a></li>
+                <li><a class="nav-link" href="catalogo/playeras.html">Playeras</a></li>
+                <li><a class="nav-link" href="catalogo/shorts.html">Shorts</a></li>
+                <li><a class="nav-link" href="catalogo/tops.html">Tops</a></li>
+                <li><a class="nav-link" href="catalogo/vestidos.html">Vestidos</a></li>
+                <li><a class="nav-link" href="../nosotros.html">Nosotros</a></li>
+                <li><a class="nav-link" href="../nosotros.html#contacto">Contacto</a></li>
+            </ul>
+
+            <button class="carrito-navbar-btn"
+                    onclick="toggleCarrito()"
+                    aria-label="Abrir carrito">
+                <img src="../images/carrito.png" alt="">
+                <span class="carrito-badge" id="carritoBadge">0</span>
             </button>
-
-            <div class="navbar-logos">
-                <a class="navbar-brand" href="nueva-coleccion.html">
-                    <img src="images/logos/LOGO SANT_BLACK.png" alt="SANT Activewear" class="logo-img">
-                </a>
-            </div>
-
-            <div class="collapse navbar-collapse" id="navbarCatalogo">
-                <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link nav-nueva-coleccion" href="nueva-coleccion.html">✦ Lo nuevo ✦</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/bikers.html">Bikers</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/calcetas.html">Calcetas</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/chamarras.html">Chamarras</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/crop-tops.html">Crop Tops</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/falda-teniss.html">Falda Tenis</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/jumper.html">Jumper</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/leggings.html">Leggings</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/pantalon-yoga.html">Pantalón Yoga</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/playeras.html">Playeras</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/shorts.html">Shorts</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/tops.html">Tops</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/vestidos.html">Vestidos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
-                </ul>
-            </div>
 
         </div>
     </nav>
@@ -214,7 +214,7 @@
 
     <script>
         window.addEventListener('scroll', () => {
-            const navbar = document.querySelector('.navbar');
+            const navbar = document.querySelector('.sant-header');
 
             if (window.scrollY > 40) {
                 navbar.classList.add('shrink');

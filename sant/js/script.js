@@ -3,7 +3,6 @@
    Imágenes, swipe, hero collage, btn-top
    ══════════════════════════════════════════ */
 
-// ── Cambiar imagen de producto ──
 function cambiarImagen(id, frente, espalda) {
     const imgFrente = document.getElementById(id);
     const producto = imgFrente.closest(".producto");
@@ -15,8 +14,17 @@ function cambiarImagen(id, frente, espalda) {
         imgEspalda.src = espalda;
     }
 
-    // Mostrar hint de swipe en mobile al cambiar color
+    // Resetear inline opacity por si se había arrastrado antes
+    imgFrente.style.opacity = '';
+    if (imgEspalda) imgEspalda.style.opacity = '';
+
+    // Resetear dots al primer puntito
     const productoImg = imgFrente.closest('.producto-img');
+    if (productoImg) {
+        actualizarPuntosBiImagen(productoImg, 0);
+    }
+
+    // Mostrar hint de swipe en mobile al cambiar color
     if (productoImg && productoImg.classList.contains('tiene-espalda')) {
         productoImg.classList.remove('swipe-hint');
         void productoImg.offsetWidth;
@@ -24,6 +32,7 @@ function cambiarImagen(id, frente, espalda) {
         setTimeout(() => productoImg.classList.remove('swipe-hint'), 2100);
     }
 }
+
 
 // ── Swipe en productos (táctil + mouse) ──
 document.querySelectorAll(".producto-img").forEach(container => {
@@ -54,8 +63,14 @@ document.querySelectorAll(".producto-img").forEach(container => {
         const frente = container.querySelector(".img-frente");
         const espalda = container.querySelector(".img-espalda, .img-detalle");
         if (!espalda) return;
-        if (dx < -40) { espalda.style.opacity = "1"; frente.style.opacity = "0"; }
-        if (dx > 40) { espalda.style.opacity = "0"; frente.style.opacity = "1"; }
+        if (dx < -40) {
+            espalda.style.opacity = "1"; frente.style.opacity = "0";
+            actualizarPuntosBiImagen(container, 1);
+        }
+        if (dx > 40) {
+            espalda.style.opacity = "0"; frente.style.opacity = "1";
+            actualizarPuntosBiImagen(container, 0);
+        }
     });
 
     // Mouse (desktop)
@@ -74,8 +89,14 @@ document.querySelectorAll(".producto-img").forEach(container => {
         const frente = container.querySelector(".img-frente");
         const espalda = container.querySelector(".img-espalda, .img-detalle");
         if (!espalda) return;
-        if (dx < -40) { espalda.style.opacity = "1"; frente.style.opacity = "0"; }
-        if (dx > 40) { espalda.style.opacity = "0"; frente.style.opacity = "1"; }
+        if (dx < -40) {
+            espalda.style.opacity = "1"; frente.style.opacity = "0";
+            actualizarPuntosBiImagen(container, 1);
+        }
+        if (dx > 40) {
+            espalda.style.opacity = "0"; frente.style.opacity = "1";
+            actualizarPuntosBiImagen(container, 0);
+        }
     });
 
     container.addEventListener("mouseleave", () => { mouseDown = false; });
@@ -388,6 +409,157 @@ document.querySelectorAll('.producto-img.tiene-espalda').forEach(el => {
     swipeObserver.observe(el);
 });
 
+// ── Galería de múltiples imágenes sin flechas ni puntos ──
+// Uso: <div class="producto-img tiene-galeria" id="mi-id"
+//           data-imagenes='["img1.jpg","img2.jpg","img3.jpg"]'>
+//       <img class="card-img-top" src="img1.jpg" alt="...">   ← única etiqueta img
+//      </div>
+// Desktop: hover muestra la 2ª imagen; mouseleave vuelve a la 1ª.
+// Mobile:  swipe izquierda/derecha cicla todas; ícono del dedito igual que tops.
+// Cambio de color: cambiarGaleriaSwipe('mi-id', ['img1.jpg','img2.jpg','img3.jpg']);
+
+function inicializarGaleriaSwipe(el) {
+    if (!el || el.dataset.galeriaSwipeIniciada) return;
+    el.dataset.galeriaSwipeIniciada = 'true';
+
+    let indice = 0;
+
+    // Crear contenedor de puntos dinámicamente (reutiliza estilos existentes)
+    const puntos = document.createElement('div');
+    puntos.className = 'galeria-producto-puntos';
+    el.appendChild(puntos);
+
+    function obtenerImagenes() {
+        try {
+            const arr = JSON.parse(el.dataset.imagenes || '[]');
+            return Array.isArray(arr) ? arr : [];
+        } catch { return []; }
+    }
+
+    function actualizarPuntos(imgs) {
+        puntos.replaceChildren();
+        if (imgs.length <= 1) { puntos.hidden = true; return; }
+        puntos.hidden = false;
+        imgs.forEach((_, i) => {
+            const punto = document.createElement('button');
+            punto.type = 'button';
+            punto.className = 'galeria-producto-punto';
+            punto.setAttribute('aria-label', `Ver imagen ${i + 1} de ${imgs.length}`);
+            punto.setAttribute('aria-current', i === indice ? 'true' : 'false');
+            punto.addEventListener('click', () => mostrar(i));
+            puntos.appendChild(punto);
+        });
+    }
+
+    function mostrar(i) {
+        const imgs = obtenerImagenes();
+        if (!imgs.length) return;
+        indice = ((i % imgs.length) + imgs.length) % imgs.length;
+        const img = el.querySelector('img');
+        if (img) img.src = imgs[indice];
+        actualizarPuntos(imgs);
+    }
+
+    // Desktop: hover → imagen 2; salir → imagen 1
+    el.addEventListener('mouseenter', () => {
+        const imgs = obtenerImagenes();
+        if (imgs.length > 1) mostrar(1);
+    });
+    el.addEventListener('mouseleave', () => mostrar(0));
+
+    // Mobile: swipe táctil
+    let startX = 0;
+    let startY = 0;
+    el.addEventListener('touchstart', e => {
+        startX = e.changedTouches[0].clientX;
+        startY = e.changedTouches[0].clientY;
+    }, { passive: true });
+    el.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+            mostrar(indice + (dx < 0 ? 1 : -1));
+        }
+    }, { passive: true });
+
+    el.mostrarGaleria = mostrar;
+    mostrar(0);
+
+    // Registrar en swipeObserver para el ícono del dedito en mobile
+    swipeObserver.observe(el);
+}
+
+
+// Cambia el set de imágenes (por ejemplo al seleccionar otro color)
+function cambiarGaleriaSwipe(id, imagenes) {
+    const el = document.getElementById(id);
+    if (!el || !Array.isArray(imagenes) || !imagenes.length) return;
+    el.dataset.imagenes = JSON.stringify(imagenes);
+    // Si aún no fue iniciada, inicializar ahora
+    inicializarGaleriaSwipe(el);
+    // Volver a la primera imagen del nuevo color
+    if (el.mostrarGaleria) el.mostrarGaleria(0);
+    // Mostrar hint del dedito al cambiar color en mobile
+    el.classList.remove('swipe-hint');
+    void el.offsetWidth;
+    el.classList.add('swipe-hint');
+    setTimeout(() => el.classList.remove('swipe-hint'), 2100);
+}
+
+// Inicializar todas las galerías de deslizamiento de la página
+function inicializarGaleriasSwipe() {
+    document.querySelectorAll('.producto-img.tiene-galeria').forEach(
+        inicializarGaleriaSwipe
+    );
+}
+
+// ── Puntitos para productos de 2 imágenes (tiene-espalda / tiene-detalle) ──
+// Se crean automáticamente en todas las páginas. Sin tocar el HTML.
+// - Desktop: hover → dot 2 activo (CSS maneja la imagen), mouseleave → dot 1.
+// - Mobile:  el swipe táctil existente llama actualizarPuntosBiImagen() para sincronizar.
+
+function actualizarPuntosBiImagen(contenedor, indiceActivo) {
+    const puntos = contenedor.querySelectorAll('.galeria-producto-punto');
+    puntos.forEach((p, i) => p.setAttribute('aria-current', i === indiceActivo ? 'true' : 'false'));
+}
+
+function inicializarPuntosBiImagen(contenedor) {
+    if (!contenedor || contenedor.dataset.puntosBiIniciados) return;
+    // Solo si tiene exactamente imagen de espalda o detalle
+    const espalda = contenedor.querySelector('.img-espalda, .img-detalle');
+    if (!espalda) return;
+    contenedor.dataset.puntosBiIniciados = 'true';
+
+    // Crear los 2 puntos dinámicamente
+    const wrap = document.createElement('div');
+    wrap.className = 'galeria-producto-puntos';
+    [0, 1].forEach(i => {
+        const p = document.createElement('button');
+        p.type = 'button';
+        p.className = 'galeria-producto-punto';
+        p.setAttribute('aria-label', i === 0 ? 'Ver imagen frontal' : 'Ver imagen trasera');
+        p.setAttribute('aria-current', i === 0 ? 'true' : 'false');
+        wrap.appendChild(p);
+    });
+    contenedor.appendChild(wrap);
+
+    // Desktop: dots siguen el hover (CSS maneja la transición visual)
+    contenedor.addEventListener('mouseenter', () => actualizarPuntosBiImagen(contenedor, 1));
+    contenedor.addEventListener('mouseleave', () => {
+        // También reseteamos inline styles por si se arrastró la imagen
+        const frente = contenedor.querySelector('.img-frente');
+        if (frente) frente.style.opacity = '';
+        espalda.style.opacity = '';
+        actualizarPuntosBiImagen(contenedor, 0);
+    });
+}
+
+function inicializarPuntosBiImagenTodos() {
+    document.querySelectorAll('.producto-img.tiene-espalda').forEach(
+        inicializarPuntosBiImagen
+    );
+}
+
 // ── Botón volver arriba ──
 const btnTop = document.getElementById('btn-top');
 if (btnTop) {
@@ -518,3 +690,127 @@ document.addEventListener('click', function(e) {
         if (el.tagName === 'A') e.preventDefault();
     }
 });
+
+function inicializarGaleriaProducto(galeria) {
+    if (!galeria || galeria.dataset.inicializada === "true") return;
+
+    galeria.dataset.inicializada = "true";
+
+    const anterior = galeria.querySelector(".anterior");
+    const siguiente = galeria.querySelector(".siguiente");
+    const puntos = galeria.querySelector(".galeria-producto-puntos");
+
+    let indice = 0;
+
+    function obtenerImagenes() {
+        try {
+            const rutas = JSON.parse(galeria.dataset.imagenes || "[]");
+            return Array.isArray(rutas) ? rutas : [];
+        } catch (error) {
+            console.error("No se pudieron leer las imágenes de la galería.", error);
+            return [];
+        }
+    }
+
+    function mostrarImagen(nuevoIndice) {
+        const imagenes = obtenerImagenes();
+        if (!imagenes.length) return;
+
+        indice = (nuevoIndice + imagenes.length) % imagenes.length;
+
+        const imagenPrincipal = galeria.querySelector(
+            ".galeria-producto-imagen"
+        );
+
+        if (!imagenPrincipal) return;
+
+        imagenPrincipal.src = imagenes[indice];
+        imagenPrincipal.alt =
+            `${galeria.dataset.alt || "Producto"} — imagen ${indice + 1}`;
+
+        puntos.replaceChildren();
+
+        imagenes.forEach((_, i) => {
+            const punto = document.createElement("button");
+
+            punto.type = "button";
+            punto.className = "galeria-producto-punto";
+            punto.setAttribute(
+                "aria-label",
+                `Ver imagen ${i + 1} de ${imagenes.length}`
+            );
+
+            punto.setAttribute(
+                "aria-current",
+                i === indice ? "true" : "false"
+            );
+
+            punto.addEventListener("click", () => mostrarImagen(i));
+            puntos.appendChild(punto);
+        });
+
+        const hayVarias = imagenes.length > 1;
+
+        anterior.hidden = !hayVarias;
+        siguiente.hidden = !hayVarias;
+        puntos.hidden = !hayVarias;
+    }
+
+    anterior.addEventListener("click", () => mostrarImagen(indice - 1));
+    siguiente.addEventListener("click", () => mostrarImagen(indice + 1));
+
+    // Permite deslizar las imágenes en celulares.
+    let inicioX = 0;
+    let inicioY = 0;
+
+    galeria.addEventListener("touchstart", event => {
+        inicioX = event.changedTouches[0].clientX;
+        inicioY = event.changedTouches[0].clientY;
+    }, { passive: true });
+
+    galeria.addEventListener("touchend", event => {
+        const diferenciaX = event.changedTouches[0].clientX - inicioX;
+        const diferenciaY = event.changedTouches[0].clientY - inicioY;
+
+        if (
+            Math.abs(diferenciaX) > 45 &&
+            Math.abs(diferenciaX) > Math.abs(diferenciaY)
+        ) {
+            mostrarImagen(indice + (diferenciaX < 0 ? 1 : -1));
+        }
+    }, { passive: true });
+
+    galeria.mostrarImagen = mostrarImagen;
+    mostrarImagen(0);
+}
+
+// Inicializa todas las galerías de productos de la página.
+function inicializarGaleriasProducto() {
+    document.querySelectorAll(".galeria-producto").forEach(
+        inicializarGaleriaProducto
+    );
+}
+
+// Permite cambiar de color y actualizar las imágenes de la galería.
+function cambiarImagenesGaleria(galeriaId, rutas, descripcion) {
+    const galeria = document.getElementById(galeriaId);
+    if (!galeria || !Array.isArray(rutas) || !rutas.length) return;
+
+    galeria.dataset.imagenes = JSON.stringify(rutas);
+    galeria.dataset.alt = descripcion || "Producto";
+
+    inicializarGaleriaProducto(galeria);
+    galeria.mostrarImagen(0);
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+        inicializarGaleriasProducto();
+        inicializarGaleriasSwipe();
+        inicializarPuntosBiImagenTodos();
+    });
+} else {
+    inicializarGaleriasProducto();
+    inicializarGaleriasSwipe();
+    inicializarPuntosBiImagenTodos();
+}

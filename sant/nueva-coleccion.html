@@ -26,43 +26,38 @@
 <body>
 
     <!-- NAVBAR -->
-    <nav class="navbar bg-white sticky-top shadow-sm">
-        <div class="container">
+    <nav class="navbar sant-header sticky-top bg-white shadow-sm">
+        <div class="sant-header-inner">
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCatalogo">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+            <a class="navbar-brand" href="nueva-coleccion.html">
+                <img src="images/logos/LOGO SANT_BLACK.png"
+                    alt="SANT Activewear"
+                    class="logo-img">
+            </a>
 
-            <div class="navbar-logos">
-                <a class="navbar-brand" href="nueva-coleccion.html">
-                    <img src="images/logos/LOGO SANT_BLACK.png" alt="SANT Activewear" class="logo-img">
-                </a>
-            </div>
+            <ul class="sant-menu-horizontal">
+                <li><a class="nav-link nav-nueva-coleccion" href="nueva-coleccion.html">Lo nuevo</a></li>
+                <li><a class="nav-link" href="catalogo/bikers.html">Bikers</a></li>
+                <li><a class="nav-link" href="catalogo/calcetas.html">Calcetas</a></li>
+                <li><a class="nav-link" href="catalogo/chamarras.html">Chamarras</a></li>
+                <li><a class="nav-link" href="catalogo/crop-tops.html">Crop Tops</a></li>
+                <li><a class="nav-link" href="catalogo/falda-teniss.html">Falda Tenis</a></li>
+                <li><a class="nav-link" href="catalogo/jumper.html">Jumper</a></li>
+                <li><a class="nav-link" href="catalogo/leggings.html">Leggings</a></li>
+                <li><a class="nav-link" href="catalogo/playeras.html">Playeras</a></li>
+                <li><a class="nav-link" href="catalogo/shorts.html">Shorts</a></li>
+                <li><a class="nav-link" href="catalogo/tops.html">Tops</a></li>
+                <li><a class="nav-link" href="catalogo/vestidos.html">Vestidos</a></li>
+                <li><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+                <li><a class="nav-link" href="nosotros.html#contacto">Contacto</a></li>
+            </ul>
 
-            <button class="carrito-navbar-btn" onclick="toggleCarrito()">
-                <img src="images/carrito.png" alt="Carrito">
+            <button class="carrito-navbar-btn"
+                    onclick="toggleCarrito()"
+                    aria-label="Abrir carrito">
+                <img src="images/carrito.png" alt="">
                 <span class="carrito-badge" id="carritoBadge">0</span>
             </button>
-
-            <div class="collapse navbar-collapse" id="navbarCatalogo">
-                <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link nav-nueva-coleccion" href="nueva-coleccion.html">✦Lo nuevo✦</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/bikers.html">Bikers</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/calcetas.html">Calcetas</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/chamarras.html">Chamarras</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/crop-tops.html">Crop Tops</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/falda-teniss.html">Falda Tenis</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/jumper.html">Jumper</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/leggings.html">Leggings</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/pantalon-yoga.html">Pantalón Yoga</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/playeras.html">Playeras</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/shorts.html">Shorts</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/tops.html">Tops</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/vestidos.html">Vestidos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
-                    <li class="nav-item"><a class="nav-link" href="nosotros.html#contacto">Contacto</a></li>
-                </ul>
-            </div>
 
         </div>
     </nav>
@@ -86,47 +81,14 @@
         <h2 class="text-center mb-5">Tops</h2>
         <div class="row g-4">
 
-            <!-- TOP TIRANTE ANCHO -->
-
-            <div class="col-12 col-md-6 col-lg-4">
-                <div class="card producto border-0 producto-nuevo">
-                    <div class="producto-img tiene-espalda">
-                        <img id="top6" src="images/tops/top-tirante-ancho-negro.jpg" class="card-img-top"
-                            alt="Top tirante ancho">
-                        <img src="images/tops/top-tirante-ancho-negro-espalda.jpg" class="img-espalda"
-                            alt="Top tirante ancho">
-                    </div>
-                    <div class="card-body">
-                        <!-- <p class="ultimas-piezas"><strong>* Preventa</strong></p> -->
-                        <h5>Top tirante ancho</h5>
-                        <p class="precio" data-nombre="Top"></p>
-                        <p class="descripcion">Tela Ultrasoft · Elástico ancho para mayor soporte · Gran soporte para
-                            mayor movimiento</p>
-                        <p><strong>Tallas:</strong> CH - L</p>
-                        <div class="colores">
-                            <span class="color negro"
-                                onclick="cambiarImagen('top6','images/tops/top-tirante-ancho-negro.jpg', 'images/tops/top-tirante-ancho-negro-espalda.jpg')"></span>
-                            <span class="color azul-marino"
-                                onclick="cambiarImagen('top6','images/tops/top-tirante-ancho-azul-marino.jpg', 'images/tops/top-tirante-ancho-azul-marino-espalda.jpg')"></span>
-                        </div>
-                        <button class="btn-agregar-carrito"
-                            onclick="abrirModal('Top tirante ancho','TOPKW-003',['CH','M','L'],[{nombre:'Negro',bg:'#000000'},{nombre:'Azul Marino',bg:'#2a385b'}])">+
-                            Agregar al carrito</button>
-                        <!-- <button class="btn-agregar-carrito"
-                            onclick="abrirModal('Top tirante ancho','TOPKW-003',['CH','M','L'],[{nombre:'Negro',bg:'#000000'}])">+
-                            Agregar al carrito</button> -->
-                    </div>
-                </div>
-            </div>
-
             <!-- TOP ASIMÉTRICO -->
 
             <div class="col-12 col-md-6 col-lg-4">
                 <div class="card producto border-0 producto-nuevo">
                     <div class="producto-img tiene-espalda">
-                        <img id="top7" src="images/tops/top-asimetrico-negro.jpg" class="card-img-top"
+                        <img id="top7" src="images/tops/top-asimetrico-rojo.jpg" class="card-img-top"
                             alt="Top asimétrico">
-                        <img src="images/tops/top-asimetrico-negro-espalda.jpg" class="img-espalda"
+                        <img src="images/tops/top-asimetrico-rojo-espalda.jpg" class="img-espalda"
                             alt="Top asimétrico">
                     </div>
                     <div class="card-body">
@@ -135,48 +97,17 @@
                         <p class="precio" data-nombre="Top"></p>
                         <p class="descripcion">Tela Ultrasoft · Elástico ancho para mayor soporte · Look Athleisure</p>
                         <p><strong>Tallas:</strong> CH - L</p>
+                        <p class="ultimas-piezas"><strong>NUEVOS COLORES</strong></p>
                         <div class="colores">
+                            <span class="color rojo color-nuevo"
+                                onclick="cambiarImagen('top7','images/tops/top-asimetrico-rojo.jpg', 'images/tops/top-asimetrico-rojo-espalda.jpg')"></span>
                             <span class="color negro"
                                 onclick="cambiarImagen('top7','images/tops/top-asimetrico-negro.jpg', 'images/tops/top-asimetrico-negro-espalda.jpg')"></span>
-                            <!-- <span class="color rojo"
-                                onclick="cambiarImagen('top7','images/tops/top-asimetrico-rojo.jpg', 'images/tops/top-asimetrico-rojo-espalda.jpg')"></span> -->
                             <span class="color azul-rey"
                                 onclick="cambiarImagen('top7','images/tops/top-asimetrico-azul.jpg', 'images/tops/top-asimetrico-azul-espalda.jpg')"></span>
                         </div>
-                        <!-- <button class="btn-agregar-carrito"
+                        <button class="btn-agregar-carrito"
                             onclick="abrirModal('Top asimétrico','TOPKW-004',['CH','M','L'],[{nombre:'Negro',bg:'#000000'},{nombre:'Rojo',bg:'#E2011B'},{nombre:'Azul Rey',bg:'#214BD1'}])">+
-                            Agregar al carrito</button> -->
-                        <button class="btn-agregar-carrito"
-                            onclick="abrirModal('Top asimétrico','TOPKW-004',['CH','M','L'],[{nombre:'Negro',bg:'#000000'},{nombre:'Azul Rey',bg:'#214BD1'}])">+
-                            Agregar al carrito</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TOP BRA -->
-
-            <div class="col-12 col-md-6 col-lg-4">
-                <div class="card producto border-0 producto-nuevo">
-                    <div class="producto-img tiene-espalda">
-                        <img id="top8" src="images/tops/top-bra-negro.jpg" class="card-img-top" alt="Top">
-                        <img src="images/tops/top-bra-negro-espalda.jpg" class="img-espalda" alt="Top">
-                    </div>
-                    <div class="card-body">
-                        <h5>Top Bra</h5>
-                        <p class="precio" data-nombre="Top"></p>
-                        <p class="descripcion">Tela Ultrasoft · Elástico ancho para mayor soporte · Look Athleisure</p>
-                        <p><strong>Tallas:</strong> CH - L</p>
-                        <div class="colores">
-                            <span class="color negro"
-                                onclick="cambiarImagen('top8','../images/tops/top-bra-negro.jpg', '../images/tops/top-bra-negro-espalda.jpg')"></span>
-                            <!-- <span class="color palo-de-rosa"
-                                onclick="cambiarImagen('top8','../images/tops/top-bra-rosa.jpg', '../images/tops/top-bra-rosa-espalda.jpg')"></span> -->
-                        </div>
-                        <!-- <button class="btn-agregar-carrito"
-                            onclick="abrirModal('Top','TOPBRAKW-001',['CH','M','L'],[{nombre:'Negro',bg:'#000000'},{nombre:'Rosa',bg:'#DFA6B5'}])">+
-                            Agregar al carrito</button> -->
-                        <button class="btn-agregar-carrito"
-                            onclick="abrirModal('Top','TOPBRAKW-001',['CH','M','L'],[{nombre:'Negro',bg:'#000000'}])">+
                             Agregar al carrito</button>
                     </div>
                 </div>
@@ -187,30 +118,64 @@
             <div class="col-12 col-md-6 col-lg-4">
                 <div class="card producto border-0 producto-nuevo">
                     <div class="producto-img tiene-espalda">
-                        <img id="top9" src="images/tops/tank-bicolor-negro.jpg" class="card-img-top img-frente" alt="Tank Top">
-                        <img src="images/tops/tank-bicolor-negro-espalda.jpg" class="img-espalda" alt="Tank Top espalda">
+                        <img id="top9" src="images/tops/top-rojo.jpg" class="card-img-top img-frente" alt="Tank Top">
+                        <img src="images/tops/top-rojo-espalda.jpg" class="img-espalda" alt="Tank Top espalda">
                     </div>
                     <div class="card-body">
                         <h5>Tank Top</h5>
                         <p class="precio" data-nombre="Tank Top"></p>
                         <p class="descripcion">Tela Ultrasoft · Estilo vintage · Escote V para estilizar</p>
                         <p><strong>Tallas:</strong> CH - L</p>
+                        <p class="ultimas-piezas"><strong>NUEVOS COLORES</strong></p>
                         <div class="colores">
+                            <span class="color rojo color-nuevo"
+                                onclick="cambiarImagen('top9','images/tops/top-rojo.jpg', 'images/tops/top-rojo-espalda.jpg')"></span>
                             <span class="color negro"
                                 onclick="cambiarImagen('top9','images/tops/tank-bicolor-negro.jpg', 'images/tops/tank-bicolor-negro-espalda.jpg')"></span>
-                            <!-- <span class="color rojo"
-                                onclick="cambiarImagen('top9','images/tops/top-rojo.jpg', 'images/tops/top-rojo-espalda.jpg')"></span> -->
                             <span class="color azul-rey"
                                 onclick="cambiarImagen('top9','images/tops/top-azul-rey.jpg', 'images/tops/top-azul-rey-espalda.jpg')"></span>
                             <span class="color fucsia"
                                 onclick="cambiarImagen('top9','images/tops/top-rosa-neon.jpg', 'images/tops/top-rosa-neon-espalda.jpg')"></span>
                         </div>
-                        <!-- <button class="btn-agregar-carrito"
-                            onclick="abrirModal('Tank Top', 'TANKKW-001',['CH','M','L'],[{nombre:'Negro',bg:'#000000'},{nombre:'Rojo',bg:'#E2011B'},{nombre:'Azul Rey',bg:'#214BD1'},{nombre:'Rosa Neón',bg:'#fc53ae'}])">+
-                            Agregar al carrito</button> -->
                         <button class="btn-agregar-carrito"
-                            onclick="abrirModal('Tank Top', 'TANKKW-001',['CH','M','L'],[{nombre:'Negro',bg:'#000000'},{nombre:'Azul Rey',bg:'#214BD1'},{nombre:'Rosa Neón',bg:'#fc53ae'}])">+
+                            onclick="abrirModal('Tank Top', 'TANKKW-001',['CH','M','L'],[{nombre:'Negro',bg:'#000000'},{nombre:'Rojo',bg:'#E2011B'},{nombre:'Azul Rey',bg:'#214BD1'},{nombre:'Rosa Neón',bg:'#fc53ae'}])">+
                             Agregar al carrito</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TOP TIRANTE ANCHO -->
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card producto border-0 producto-nuevo">
+                    <div class="producto-img tiene-espalda">
+                        <img id="top6" src="images/tops/top-tirante-ancho-lavanda.jpg" class="card-img-top"
+                            alt="Top tirante ancho">
+                        <img src="images/tops/top-tirante-ancho-lavanda-espalda.jpg" class="img-espalda"
+                            alt="Top tirante ancho">
+                    </div>
+                    <div class="card-body">
+                        <!-- <p class="ultimas-piezas"><strong>* Preventa</strong></p> -->
+                        <h5>Top tirante ancho</h5>
+                        <p class="precio" data-nombre="Top"></p>
+                        <p class="descripcion">Tela Ultrasoft · Elástico ancho para mayor soporte · Gran soporte para
+                            mayor movimiento</p>
+                        <p><strong>Tallas:</strong> CH - L</p>
+                        <p class="ultimas-piezas"><strong>NUEVOS COLORES</strong></p>
+                        <div class="colores">
+                            <span class="color lavanda color-nuevo"
+                                onclick="cambiarImagen('top6','images/tops/top-tirante-ancho-lavanda.jpg', 'images/tops/top-tirante-ancho-lavanda-espalda.jpg')"></span>
+                            <span class="color negro"
+                                onclick="cambiarImagen('top6','images/tops/top-tirante-ancho-negro.jpg', 'images/tops/top-tirante-ancho-negro-espalda.jpg')"></span>
+                            <span class="color azul-marino"
+                                onclick="cambiarImagen('top6','images/tops/top-tirante-ancho-azul-marino.jpg', 'images/tops/top-tirante-ancho-azul-marino-espalda.jpg')"></span>
+                        </div>
+                        <button class="btn-agregar-carrito"
+                            onclick="abrirModal('Top tirante ancho','TOPKW-003',['CH','M','L'],[{nombre:'Negro',bg:'#000000'},{nombre:'Azul Marino',bg:'#2a385b'},{nombre:'Lavanda',bg:'#8B85A8'}])">+
+                            Agregar al carrito</button>
+                        <!-- <button class="btn-agregar-carrito"
+                            onclick="abrirModal('Top tirante ancho','TOPKW-003',['CH','M','L'],[{nombre:'Negro',bg:'#000000'}])">+
+                            Agregar al carrito</button> -->
                     </div>
                 </div>
             </div>
@@ -223,101 +188,32 @@
         <div class="row g-4">
 
             <div class="col-12 col-md-6 col-lg-4">
-                <div class="card producto border-0">
-                    <img id="legging1" src="images/leggings/legging-azul-rey.jpeg" class="card-img-top"
-                        alt="Legging cintura V negro">
-                    <div class="card-body">
-                        <h5>Legging Cintura V</h5>
-                        <p class="precio" data-nombre="Leggings"></p>
-                        <p class="descripcion">Cintura V · Tela transpirable · High support · Super soft · Bolsas
-                            laterales</p>
-                        <p><strong>Tallas:</strong> CH - XL</p>
-                        <p class="ultimas-piezas"><strong>NUEVOS COLORES</strong></p>
-                        <div class="colores">
-                            <span class="color azul-rey color-nuevo"
-                                onclick="cambiarImagen('legging1','images/leggings/legging-azul-rey.jpeg')"></span>
-                            <span class="color negro"
-                                onclick="cambiarImagen('legging1','images/leggings/legging-negro-V.jpg')"></span>
-                            <span class="color lavanda"
-                                onclick="cambiarImagen('legging1','images/leggings/legging-lavanda.jpg')"></span>
-                            <span class="color azul"
-                                onclick="cambiarImagen('legging1','images/leggings/legging-azul.jpg')"></span>
-                            <span class="color azul-marino"
-                                onclick="cambiarImagen('legging1','images/leggings/legging-azul-marino.jpg')"></span>
-                            <span class="color gris"
-                                onclick="cambiarImagen('legging1','images/leggings/legging-gris.jpg')"></span>
-                            <!-- <span class="color rojo color-nuevo"
-                                onclick="cambiarImagen('legging1','images/leggings/legging-rojo.jpeg')"></span> -->
-                        </div>
-                        <button class="btn-agregar-carrito"
-                            onclick="abrirModal('Legging Cintura V','LEGGINGKW-001',['CH','M','L','XL'],[{nombre:'Azul Rey',bg:'#214BD1', noTallas:['XL']},
-                            {nombre:'Negro',bg:'#000000'},
-                            {nombre:'Lavanda',bg:'#A799BC'},{nombre:'Azul',bg:'#adc1f4'},{nombre:'Azul marino',bg:'#2a385b'},
-                            {nombre:'Gris Oxford',bg:'#808080'}])">+
-                            Agregar al carrito</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-12 col-md-6 col-lg-4">
-                <div class="card producto border-0 producto-nuevo">
-                    <img id="legging2" src="images/leggings/legging-flare-negro.jpeg" class="card-img-top"
-                        alt="Legging flare negro">
-                    <div class="card-body">
-                        <h5>Legging Flare</h5>
-                        <p class="precio" data-nombre="Legging Flare"></p>
-                        <p class="descripcion">Legging acampanado · Cintura V · Tela súper soft (alta suavidad y
-                            elasticidad) · Estiliza la figura</p>
-                        <p><strong>Tallas:</strong> CH - XL</p>
-                        <p class="ultimas-piezas"><strong>NUEVOS COLORES</strong></p>
-                        <div class="colores">
-                            <span class="color negro"
-                                onclick="cambiarImagen('legging2','images/leggings/legging-flare-negro.jpeg')"></span>
-                            <span class="color verde-jade"
-                                onclick="cambiarImagen('legging2','images/leggings/legging-flare-esmeralda.jpeg')"></span>
-                            <span class="color vino"
-                                onclick="cambiarImagen('legging2','images/leggings/legging-flare-vino.jpeg')"></span>
-                            <!-- <span class="color cafe color-nuevo"
-                                onclick="cambiarImagen('legging2','images/leggings/legging-flare-cafe.jpeg')"></span> -->
-                        </div>
-                        <button class="btn-agregar-carrito"
-                            onclick="abrirModal('Legging Flare','LEGGINGKW-002',['CH','M','L','XL'],[
-                                {nombre:'Negro',bg:'#000000'},
-                                {nombre:'Verde Jade',bg:'#2A6C7E'},
-                                {nombre:'Vino',bg:'#591A2D'},
-                            // {nombre:'Cafe',bg:'#61341f'},
-                            ])">+
-                            Agregar al carrito</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-12 col-md-6 col-lg-4">
                 <div class="card producto border-0 producto-nuevo">
                     <div class="producto-img tiene-detalle">
-                        <img id="legging6" src="images/leggings/yoga-kiwi-negro.jpg" class="card-img-top" alt="Yoga kiwi">
-                        <img src="images/leggings/yoga-kiwi-negro-bolsa.jpg" class="img-espalda" alt="Yoga kiwi bolsa">
+                        <img id="legging6" src="images/leggings/yoga-kiwi-lavanda.jpg" class="card-img-top" alt="Yoga kiwi">
+                        <img src="images/leggings/yoga-kiwi-lavanda-bolsa.jpg" class="img-espalda" alt="Yoga kiwi bolsa">
                     </div>
                     <div class="card-body">
                         <h5>Flow Pants</h5>
                         <p class="precio" data-nombre="Flow Pants"></p>
                         <p class="descripcion">Cintura alta • Tela super soft (alta suavidad y elasticidad) • Pierna amplia • Bolsas al frente</p>
                         <p><strong>Tallas:</strong> CH - XL</p>
+                        <p class="ultimas-piezas"><strong>NUEVOS COLORES</strong></p>
                         <div class="colores">
+                            <span class="color lavanda color-nuevo"
+                                onclick="cambiarImagen('legging6','images/leggings/yoga-kiwi-lavanda.jpg', 'images/leggings/yoga-kiwi-lavanda-bolsa.jpg')"></span>
                             <span class="color negro"
                                 onclick="cambiarImagen('legging6','images/leggings/yoga-kiwi-negro.jpg', 'images/leggings/yoga-kiwi-negro-bolsa.jpg')"></span>
                             <span class="color azul-marino"
                                 onclick="cambiarImagen('legging6','images/leggings/yoga-kiwi-marino.jpg', 'images/leggings/yoga-kiwi-marino-bolsa.jpg')"></span>
-                            <!-- <span class="color verde-jade"
-                                            onclick="cambiarImagen('legging6','images/leggings/legging-flare-esmeralda.jpeg')"></span>
-                                        <span class="color vino"
+                                     <!--    <span class="color vino"
                                             onclick="cambiarImagen('legging6','images/leggings/legging-flare-vino.jpeg')"></span>
                                         <span class="color cafe color-nuevo"
                                             onclick="cambiarImagen('legging6','images/leggings/legging-flare-cafe.jpeg')"></span> 
                             -->
                         </div>
                         <button class="btn-agregar-carrito"
-                            onclick="abrirModal('Flow Pants','LEGGINGKW-004',['CH','M','L','XL'],[{nombre:'Negro',bg:'#000000'},{nombre:'Azul Marino',bg:'#2a385b'}])">+
+                            onclick="abrirModal('Flow Pants','LEGGINGKW-004',['CH','M','L','XL'],[{nombre:'Negro',bg:'#000000'},{nombre:'Azul Marino',bg:'#2a385b'}, {nombre:'Lavanda',bg:'#8B85A8'}])">+
                             Agregar al carrito</button>
                         <!-- <button class="btn-agregar-carrito"
                                         onclick="abrirModal('Flow Pants','LEGGINGKW-004',['CH','M','L','XL'],[{nombre:'Verde Jade',bg:'#4999B4'},
@@ -337,7 +233,7 @@
                 <div class="row g-4">
                     <div class="col-12 col-md-6 col-lg-4">
                         <div class="card producto border-0 producto-nuevo">
-                            <img id="short2" src="images/shorts/short-bicolor-negro.jpg" class="card-img-top"
+                            <img id="short2" src="images/shorts/short-rojo.jpg" class="card-img-top"
                                 alt="Short bicolor">
                             <div class="card-body">
                                 <!-- <p class="ultimas-piezas"><strong>* Preventa</strong></p> -->
@@ -346,21 +242,19 @@
                                 <p class="descripcion">Tela Ultrasoft · Estilo vintage · Cintura ancha con forma V para
                                     estilizar</p>
                                 <p><strong>Tallas:</strong> CH - L</p>
+                                <p class="ultimas-piezas"><strong>NUEVOS COLORES</strong></p>
                                 <div class="colores">
+                                    <span class="color rojo color-nuevo"
+                                        onclick="cambiarImagen('short2','../images/shorts/short-rojo.jpg')"></span>
                                     <span class="color negro"
-                                        onclick="cambiarImagen('short2','images/shorts/short-bicolor-negro.jpg')"></span>
-                                    <!-- <span class="color rojo"
-                                        onclick="cambiarImagen('short2','images/shorts/short-rojo.jpg')"></span> -->
+                                        onclick="cambiarImagen('short2','../images/shorts/short-bicolor-negro.jpg')"></span>
                                     <span class="color azul-rey"
-                                        onclick="cambiarImagen('short2','images/shorts/short-azul-rey.jpg')"></span>
+                                        onclick="cambiarImagen('short2','../images/shorts/short-azul-rey.jpg')"></span>
                                     <span class="color fucsia"
-                                        onclick="cambiarImagen('short2','images/shorts/short-rosa-neon.jpg')"></span>
+                                        onclick="cambiarImagen('short2','../images/shorts/short-rosa-neon.jpg')"></span>
                                 </div>
-                                <!-- <button class="btn-agregar-carrito"
-                                    onclick="abrirModal('Short Bicolor','SHORTKW-002',['CH','M','L'],[{nombre:'Negro',bg:'#000000'},{nombre:'Rojo',bg:'#E2011B'},{nombre:'Azul Rey',bg:'#214BD1'},{nombre:'Rosa Neón',bg:'#fc53ae'}])">+
-                                    Agregar al carrito</button> -->
                                 <button class="btn-agregar-carrito"
-                                    onclick="abrirModal('Short Bicolor','SHORTKW-002',['CH','M','L'],[{nombre:'Negro',bg:'#000000'},{nombre:'Azul Rey',bg:'#214BD1'}, {nombre:'Rosa Neón',bg:'#fc53ae'}])">+
+                                    onclick="abrirModal('Short Bicolor','SHORTKW-002',['CH','M','L'],[{nombre:'Negro',bg:'#000000'},{nombre:'Rojo',bg:'#E2011B'},{nombre:'Azul Rey',bg:'#214BD1'},{nombre:'Rosa Neón',bg:'#fc53ae'}])">+
                                     Agregar al carrito</button>
                             </div>
                         </div>
@@ -368,80 +262,70 @@
                 </div>
             </section>
 
-            <!-- VESTIDOS -->
-
-    <section id="vestidos" class="container py-5">
-        <h2 class="text-center mb-5">Vestidos</h2>
-        <div class="row g-4">
-
-            <div class="col-12 col-md-6 col-lg-4">
-                <div class="card producto border-0 producto-nuevo">
-                    <img id="vestido1" src="images/vestidos/vestido-negro.jpg" class="card-img-top" alt="Vestido">
-                    <div class="card-body">
-                        <h5>Vestido</h5>
-                        <p class="precio" data-nombre="Vestido"></p>
-                        <p class="descripcion">Tela Ultrasoft · Cortes laterales que estilizan tu figura · Estética
-                            Vintage</p>
-                        <p><strong>Tallas:</strong> CH - L</p>
-                        <div class="colores">
-                            <span class="color negro"
-                                onclick="cambiarImagen('vestido1','images/vestidos/vestido-negro.jpg')"></span>
-                            <!-- <span class="color palo-de-rosa"
-                                onclick="cambiarImagen('vestido1','images/vestidos/vestido-rosa.jpg')"></span> -->
+            
+        <section id="chamarras" class="container py-5">
+            <h2 class="text-center mb-5">Chamarras</h2>
+        
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card producto border-0 producto-nuevo">
+        
+                        <!-- Galería de 3 imágenes: desliza en móvil, hover en desktop -->
+                        <!-- Sin flechas ni puntos — usa el mismo ícono del dedito que los tops -->
+                        <div class="producto-img tiene-galeria"
+                             id="galeria-chamarra-corta"
+                             data-imagenes='[
+                                 "images/chamarras/sudadera-corta-negra.jpg",
+                                 "images/chamarras/sudadera-corta-negra-espalda.jpg",
+                                 "images/chamarras/sudadera-corta-negra-interior.jpg"
+                             ]'>
+                            <img class="card-img-top" src="images/chamarras/sudadera-corta-negra.jpg"
+                                alt="Chamarra corta negra">
                         </div>
-                        <!-- <button class="btn-agregar-carrito"
-                            onclick="abrirModal('Vestido','DRESSKW-001',['CH','M','L'],[{nombre:'Negro',bg:'#000000'},{nombre:'Rosa',bg:'#DFA6B5'}])">+
-                            Agregar al carrito</button> -->
-                        <button class="btn-agregar-carrito"
-                            onclick="abrirModal('Vestido','DRESSKW-001',['CH','M','L'],[{nombre:'Negro',bg:'#000000'}])">+
-                            Agregar al carrito</button>
+        
+                        <div class="card-body">
+                            <!-- <p class="ultimas-piezas"><strong>Preventa</strong></p> -->
+        
+                            <h5>Sudadera Corta</h5>
+        
+                            <p class="precio" data-nombre="Sudadera Corta"></p>
+        
+                            <p class="descripcion">
+                                Corte oversize crop · Medio cierre frontal · Interior afelpado
+                            </p>
+        
+                            <p><strong>Tallas:</strong> CH - L</p>
+        
+                            <!-- Selectores de color -->
+                            <div class="colores">
+                                <span class="color negro" title="Negro" role="button" tabindex="0"
+                                    aria-label="Seleccionar color negro"
+                                    onclick="cambiarGaleriaSwipe('galeria-chamarra-corta', [
+                                        'images/chamarras/sudadera-corta-negra.jpg',
+                                        'images/chamarras/sudadera-corta-negra-espalda.jpg',
+                                        'images/chamarras/sudadera-corta-negra-interior.jpg'
+                                    ])"></span>
+        
+                                <span class="color blanco" title="Blanco" role="button" tabindex="0"
+                                    aria-label="Seleccionar color blanco"
+                                    onclick="cambiarGaleriaSwipe('galeria-chamarra-corta', [
+                                        'images/chamarras/sudadera-corta-blanca.jpg',
+                                        'images/chamarras/sudadera-corta-blanca-espalda.jpg',
+                                        'images/chamarras/sudadera-corta-blanca-interior.jpg'
+                                    ])"></span>
+                            </div>
+        
+                            <!-- Carrito -->
+                            <button class="btn-agregar-carrito" onclick="abrirModal('Sudadera Corta', 'SUDPO-001',
+                                            ['CH','M','L'],[{nombre:'Negro',bg:'#000000'},{nombre:'Blanco',bg:'#FFFFFF'}])">
+                                + Agregar al carrito
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- CHAMARRAS -->
-    <section id="chamarras" class="container py-5">
-        <h2 class="text-center mb-5">Chamarras</h2>
-        <div class="row g-4">
-
-            <div class="col-12 col-md-6 col-lg-4">
-                <div class="card producto border-0 producto-nuevo">
-                    <div class="producto-img">
-                        <img id="chamarra4" src="images/chamarras/chamarra-basica-azul-rey.jpg" class="img-frente"
-                            alt="Chamarra Básica azul rey">
-                        <img id="chamrra4" src="images/chamarras/chamarra-basica-azul-rey-cierre.jpg"
-                            class="img-espalda" alt="Cierre">
-                    </div>
-                    <div class="card-body">
-                        <h5>Chamarra</h5>
-                        <p class="precio" data-nombre="Chamarra"></p>
-                        <p class="descripcion">Tela Ultrasoft · Ajuste ergonómico que realza la silueta sin restringir
-                            el movimiento · Medio cierre frontal</p>
-                        <p><strong>Tallas:</strong> CH - XL</p>
-                        <div class="colores">
-                            <span class="color negro"
-                                onclick="cambiarImagen('chamarra4','images/chamarras/chamarra-basica-negra.jpg', 'images/chamarras/chamarra-basica-negra-detalle.jpg')"></span>
-                            <span class="color azul-rey"
-                                onclick="cambiarImagen('chamarra4','images/chamarras/chamarra-basica-azul-rey.jpg', 'images/chamarras/chamarra-basica-azul-rey-cierre.jpg')"></span>
-                            <span class="color azul-marino"
-                                onclick="cambiarImagen('chamarra4','images/chamarras/chamarra-basica-azul-marino.jpg', 'images/chamarras/chamarra-basica-azul-marino-cierre.jpg')"></span>
-                            <!-- <span class="color cafe"
-                                onclick="cambiarImagen('chamarra4','images/chamarras/chamarra-basica-cafe.jpg', 'images/chamarras/chamarra-basica-cafe-detalle.jpg')"></span> -->
-                        </div>
-                        <!-- <button class="btn-agregar-carrito"
-                            onclick="abrirModal('Chamarra Básica','JACKETKW-001',['CH','M','L','XL'],[{nombre:'Negro',bg:'#000000'},{nombre:'Azul Marino',bg:'#2a385b'},{nombre:'Café',bg:'#6F4E37'}])">+
-                            Agregar al carrito</button> -->
-                        <button class="btn-agregar-carrito"
-                            onclick="abrirModal('Chamarra Básica','JACKETKW-001',['CH','M','L','XL'],[{nombre:'Negro',bg:'#000000'},{nombre:'Azul Rey',bg:'#214BD1'},{nombre:'Azul Marino',bg:'#2a385b'}])">+
-                            Agregar al carrito</button>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
 
     <!-- FOOTER -->
     <footer class="sant-footer">
@@ -814,7 +698,7 @@
 
     <script>
         window.addEventListener('scroll', () => {
-            const navbar = document.querySelector('.navbar');
+            const navbar = document.querySelector('.sant-header');
 
             if (window.scrollY > 40) {
                 navbar.classList.add('shrink');

@@ -1,3 +1,4 @@
 {
-    "livePreview.defaultPreviewPath": "/sant/nueva-coleccion.html"
+    "livePreview.defaultPreviewPath": "/sant/nueva-coleccion.html",
+    "liveServer.settings.port": 5501
 }

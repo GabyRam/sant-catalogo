@@ -29,43 +29,39 @@
 <body>
 
     <!-- NAVBAR -->
-    <nav class="navbar bg-white sticky-top shadow-sm">
-        <div class="container">
+    <!-- NAVBAR -->
+    <nav class="navbar sant-header sticky-top bg-white shadow-sm">
+        <div class="sant-header-inner">
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCatalogo">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+            <a class="navbar-brand" href="../nueva-coleccion.html">
+                <img src="../images/logos/LOGO SANT_BLACK.png"
+                    alt="SANT Activewear"
+                    class="logo-img">
+            </a>
 
-            <div class="navbar-logos">
-                <a class="navbar-brand" href="../nueva-coleccion.html">
-                    <img src="../images/logos/LOGO SANT_BLACK.png" alt="SANT Activewear" class="logo-img">
-                </a>
-            </div>
+            <ul class="sant-menu-horizontal">
+                <li><a class="nav-link nav-nueva-coleccion" href="../nueva-coleccion.html">Lo nuevo</a></li>
+                <li><a class="nav-link" href="bikers.html">Bikers</a></li>
+                <li><a class="nav-link" href="calcetas.html">Calcetas</a></li>
+                <li><a class="nav-link" href="chamarras.html">Chamarras</a></li>
+                <li><a class="nav-link" href="crop-tops.html">Crop Tops</a></li>
+                <li><a class="nav-link" href="falda-teniss.html">Falda Tenis</a></li>
+                <li><a class="nav-link" href="jumper.html">Jumper</a></li>
+                <li><a class="nav-link" href="leggings.html">Leggings</a></li>
+                <li><a class="nav-link" href="playeras.html">Playeras</a></li>
+                <li><a class="nav-link" href="shorts.html">Shorts</a></li>
+                <li><a class="nav-link" href="tops.html">Tops</a></li>
+                <li><a class="nav-link" href="vestidos.html">Vestidos</a></li>
+                <li><a class="nav-link" href="../nosotros.html">Nosotros</a></li>
+                <li><a class="nav-link" href="../nosotros.html#contacto">Contacto</a></li>
+            </ul>
 
-            <button class="carrito-navbar-btn" onclick="toggleCarrito()">
-                <img src="../images/carrito.png" alt="Carrito">
+            <button class="carrito-navbar-btn"
+                    onclick="toggleCarrito()"
+                    aria-label="Abrir carrito">
+                <img src="../images/carrito.png" alt="">
                 <span class="carrito-badge" id="carritoBadge">0</span>
             </button>
-
-            <div class="collapse navbar-collapse" id="navbarCatalogo">
-                <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link nav-nueva-coleccion" href="../nueva-coleccion.html">✦ Lo nuevo ✦</a></li>
-                    <li class="nav-item"><a class="nav-link" href="bikers.html">Bikers</a></li>
-                    <li class="nav-item"><a class="nav-link" href="calcetas.html">Calcetas</a></li>
-                    <li class="nav-item"><a class="nav-link" href="chamarras.html">Chamarras</a></li>
-                    <li class="nav-item"><a class="nav-link" href="crop-tops.html">Crop Tops</a></li>
-                    <li class="nav-item"><a class="nav-link" href="falda-teniss.html">Falda Tenis</a></li>
-                    <li class="nav-item"><a class="nav-link" href="jumper.html">Jumper</a></li>
-                    <li class="nav-item"><a class="nav-link" href="leggings.html">Leggings</a></li>
-                    <li class="nav-item"><a class="nav-link" href="pantalon-yoga.html">Pantalón Yoga</a></li>
-                    <li class="nav-item"><a class="nav-link" href="playeras.html">Playeras</a></li>
-                    <li class="nav-item"><a class="nav-link" href="shorts.html">Shorts</a></li>
-                    <li class="nav-item"><a class="nav-link" href="tops.html">Tops</a></li>
-                    <li class="nav-item"><a class="nav-link" href="vestidos.html">Vestidos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="../nosotros.html">Nosotros</a></li>
-                    <li class="nav-item"><a class="nav-link" href="../nosotros.html#contacto">Contacto</a></li>
-                </ul>
-            </div>
 
         </div>
     </nav>
@@ -92,7 +88,7 @@
 
             <div class="col-12 col-md-6 col-lg-4">
                 <div class="card producto border-0 producto-nuevo">
-                    <img id="short2" src="../images/shorts/short-bicolor-negro.jpg" class="card-img-top" alt="Short bicolor">
+                    <img id="short2" src="../images/shorts/short-rojo.jpg" class="card-img-top" alt="Short bicolor">
                     <div class="card-body">
                         <!-- <p class="ultimas-piezas"><strong>* Preventa</strong></p> -->
                         <h5>Short Bitono</h5>
@@ -100,22 +96,20 @@
                         <p class="descripcion">Tela Ultrasoft · Estilo vintage · Cintura ancha con forma V para
                             estilizar</p>
                         <p><strong>Tallas:</strong> CH - L</p>
+                        <p class="ultimas-piezas"><strong>NUEVOS COLORES</strong></p>
                         <div class="colores">
+                            <span class="color rojo color-nuevo"
+                                onclick="cambiarImagen('short2','../images/shorts/short-rojo.jpg')"></span>
                             <span class="color negro"
                                 onclick="cambiarImagen('short2','../images/shorts/short-bicolor-negro.jpg')"></span>
-                            <!-- <span class="color rojo"
-                                                    onclick="cambiarImagen('short2','../images/shorts/short-rojo.jpg')"></span> -->
                             <span class="color azul-rey"
                                 onclick="cambiarImagen('short2','../images/shorts/short-azul-rey.jpg')"></span>
-                            <!-- <span class="color fucsia"
-                                                    onclick="cambiarImagen('short2','../images/shorts/short-rosa-neon.jpg')"></span> -->
+                            <span class="color fucsia"
+                                onclick="cambiarImagen('short2','../images/shorts/short-rosa-neon.jpg')"></span>
                         </div>
-                        <!-- <button class="btn-agregar-carrito"
-                                                onclick="abrirModal('Short Bicolor','SHORTKW-002',['CH','M','L'],[{nombre:'Negro',bg:'#000000'},{nombre:'Rojo',bg:'#E2011B'},{nombre:'Azul Rey',bg:'#214BD1'},{nombre:'Rosa Neón',bg:'#fc53ae'}])">+
-                                                Agregar al carrito</button> -->
                         <button class="btn-agregar-carrito"
-                            onclick="abrirModal('Short Bitono','SHORTKW-002',['CH','M','L'],[{nombre:'Negro',bg:'#000000'},{nombre:'Azul Rey',bg:'#214BD1'}])">+
-                            Agregar al carrito</button>
+                            onclick="abrirModal('Short Bicolor','SHORTKW-002',['CH','M','L'],[{nombre:'Negro',bg:'#000000'},{nombre:'Rojo',bg:'#E2011B'},{nombre:'Azul Rey',bg:'#214BD1'},{nombre:'Rosa Neón',bg:'#fc53ae'}])">+
+                                Agregar al carrito</button>
                     </div>
                 </div>
             </div>
@@ -136,11 +130,11 @@
                                 onclick="cambiarImagen('short1','../images/shorts/short-lavanda.jpg')"></span>
                             <span class="color azul"
                                 onclick="cambiarImagen('short1','../images/shorts/short-azul.jpg')"></span>
-                            <span class="color gris-short"
+                            <span class="color gris-claro"
                                 onclick="cambiarImagen('short1','../images/shorts/short-gris.jpg')"></span>
                         </div>
                         <button class="btn-agregar-carrito"
-                            onclick="abrirModal('Short','SHORTKW-001',['CH','M','L','XL'],[{nombre:'Negro',bg:'#000000'},{nombre:'Lavanda',bg:'#A799BC'},{nombre:'Azul',bg:'#adc1f4'},{nombre:'Gris',bg:'#b4b1ac'}])">+
+                            onclick="abrirModal('Short','SHORTKW-001',['CH','M','L','XL'],[{nombre:'Negro',bg:'#000000'},{nombre:'Lavanda',bg:'#8B85A8'},{nombre:'Azul',bg:'#ADC1F3'},{nombre:'Gris',bg:'#9F9FA9'}])">+
                             Agregar al carrito</button>
                     </div>
                 </div>
@@ -543,7 +537,7 @@
 
     <script>
         window.addEventListener('scroll', () => {
-            const navbar = document.querySelector('.navbar');
+            const navbar = document.querySelector('.sant-header');
 
             if (window.scrollY > 40) {
                 navbar.classList.add('shrink');

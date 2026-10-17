@@ -28,43 +28,39 @@
 <body>
 
     <!-- NAVBAR -->
-    <nav class="navbar bg-white sticky-top shadow-sm">
-        <div class="container">
+    <!-- NAVBAR -->
+    <nav class="navbar sant-header sticky-top bg-white shadow-sm">
+        <div class="sant-header-inner">
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCatalogo">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+            <a class="navbar-brand" href="../nueva-coleccion.html">
+                <img src="../images/logos/LOGO SANT_BLACK.png"
+                    alt="SANT Activewear"
+                    class="logo-img">
+            </a>
 
-            <div class="navbar-logos">
-                <a class="navbar-brand" href="../nueva-coleccion.html">
-                    <img src="../images/logos/LOGO SANT_BLACK.png" alt="SANT Activewear" class="logo-img">
-                </a>
-            </div>
+            <ul class="sant-menu-horizontal">
+                <li><a class="nav-link nav-nueva-coleccion" href="../nueva-coleccion.html">Lo nuevo</a></li>
+                <li><a class="nav-link" href="bikers.html">Bikers</a></li>
+                <li><a class="nav-link" href="calcetas.html">Calcetas</a></li>
+                <li><a class="nav-link" href="chamarras.html">Chamarras</a></li>
+                <li><a class="nav-link" href="crop-tops.html">Crop Tops</a></li>
+                <li><a class="nav-link" href="falda-teniss.html">Falda Tenis</a></li>
+                <li><a class="nav-link" href="jumper.html">Jumper</a></li>
+                <li><a class="nav-link" href="leggings.html">Leggings</a></li>
+                <li><a class="nav-link" href="playeras.html">Playeras</a></li>
+                <li><a class="nav-link" href="shorts.html">Shorts</a></li>
+                <li><a class="nav-link" href="tops.html">Tops</a></li>
+                <li><a class="nav-link" href="vestidos.html">Vestidos</a></li>
+                <li><a class="nav-link" href="../nosotros.html">Nosotros</a></li>
+                <li><a class="nav-link" href="../nosotros.html#contacto">Contacto</a></li>
+            </ul>
 
-            <button class="carrito-navbar-btn" onclick="toggleCarrito()">
-                <img src="../images/carrito.png" alt="Carrito">
+            <button class="carrito-navbar-btn"
+                    onclick="toggleCarrito()"
+                    aria-label="Abrir carrito">
+                <img src="../images/carrito.png" alt="">
                 <span class="carrito-badge" id="carritoBadge">0</span>
             </button>
-
-            <div class="collapse navbar-collapse" id="navbarCatalogo">
-                <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link nav-nueva-coleccion" href="../nueva-coleccion.html">✦ Lo nuevo ✦</a></li>
-                    <li class="nav-item"><a class="nav-link" href="bikers.html">Bikers</a></li>
-                    <li class="nav-item"><a class="nav-link" href="calcetas.html">Calcetas</a></li>
-                    <li class="nav-item"><a class="nav-link" href="chamarras.html">Chamarras</a></li>
-                    <li class="nav-item"><a class="nav-link" href="crop-tops.html">Crop Tops</a></li>
-                    <li class="nav-item"><a class="nav-link" href="falda-teniss.html">Falda Tenis</a></li>
-                    <li class="nav-item"><a class="nav-link" href="jumper.html">Jumper</a></li>
-                    <li class="nav-item"><a class="nav-link" href="leggings.html">Leggings</a></li>
-                    <li class="nav-item"><a class="nav-link" href="pantalon-yoga.html">Pantalón Yoga</a></li>
-                    <li class="nav-item"><a class="nav-link" href="playeras.html">Playeras</a></li>
-                    <li class="nav-item"><a class="nav-link" href="shorts.html">Shorts</a></li>
-                    <li class="nav-item"><a class="nav-link" href="tops.html">Tops</a></li>
-                    <li class="nav-item"><a class="nav-link" href="vestidos.html">Vestidos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="../nosotros.html">Nosotros</a></li>
-                    <li class="nav-item"><a class="nav-link" href="../nosotros.html#contacto">Contacto</a></li>
-                </ul>
-            </div>
 
         </div>
     </nav>
@@ -93,8 +89,8 @@
             <div class="col-12 col-md-6 col-lg-4">
                 <div class="card producto border-0 producto-nuevo">
                     <div class="producto-img tiene-detalle">
-                        <img id="legging6" src="../images/leggings/yoga-kiwi-negro.jpg" class="card-img-top" alt="Yoga kiwi">
-                        <img src="../images/leggings/yoga-kiwi-negro-bolsa.jpg" class="img-espalda" alt="Yoga kiwi bolsa">
+                        <img id="legging6" src="../images/leggings/yoga-kiwi-lavanda.jpg" class="card-img-top" alt="Yoga kiwi">
+                        <img src="../images/leggings/yoga-kiwi-lavanda-bolsa.jpg" class="img-espalda" alt="Yoga kiwi bolsa">
                     </div>
                     <div class="card-body">
                         <h5>Flow Pants</h5>
@@ -102,6 +98,8 @@
                         <p class="descripcion">Cintura alta • Tela super soft (alta suavidad y elasticidad) • Pierna amplia • Bolsas al frente</p>
                         <p><strong>Tallas:</strong> CH - XL</p>
                         <div class="colores">
+                            <span class="color lavanda color-nuevo"
+                                onclick="cambiarImagen('legging6','../images/leggings/yoga-kiwi-lavanda.jpg', '../images/leggings/yoga-kiwi-lavanda-bolsa.jpg')"></span>
                             <span class="color negro"
                                 onclick="cambiarImagen('legging6','../images/leggings/yoga-kiwi-negro.jpg', '../images/leggings/yoga-kiwi-negro-bolsa.jpg')"></span>
                             <span class="color azul-marino"
@@ -115,7 +113,7 @@
                             -->
                         </div>
                         <button class="btn-agregar-carrito"
-                            onclick="abrirModal('Flow Pants','LEGGINGKW-004',['CH','M','L','XL'],[{nombre:'Negro',bg:'#000000'},{nombre:'Azul Marino',bg:'#2a385b'}])">+
+                            onclick="abrirModal('Flow Pants','LEGGINGKW-004',['CH','M','L','XL'],[{nombre:'Negro',bg:'#000000'},{nombre:'Azul Marino',bg:'#2a385b'},{nombre:'Lavanda',bg:'#8B85A8'}])">+
                             Agregar al carrito</button>
                         <!-- <button class="btn-agregar-carrito"
                                         onclick="abrirModal('Flow Pants','LEGGINGKW-004',['CH','M','L','XL'],[{nombre:'Verde Jade',bg:'#4999B4'},
@@ -136,9 +134,10 @@
                         <p class="descripcion">Cintura V · Tela transpirable · High support · Super soft · Bolsas
                             laterales</p>
                         <p><strong>Tallas:</strong> CH - XL</p>
-                        <p class="ultimas-piezas"><strong>NUEVOS COLORES</strong></p>
                         <div class="colores">
-                            <span class="color azul-rey color-nuevo"
+                            <!-- <span class="color rojo color-nuevo"
+                                onclick="cambiarImagen('legging1','../images/leggings/legging-rojo.jpeg')"></span> -->
+                            <span class="color azul-rey"
                                 onclick="cambiarImagen('legging1','../images/leggings/legging-azul-rey.jpeg')"></span>
                             <span class="color negro"
                                 onclick="cambiarImagen('legging1','../images/leggings/legging-negro-V.jpg')"></span>
@@ -150,8 +149,6 @@
                                 onclick="cambiarImagen('legging1','../images/leggings/legging-azul-marino.jpg')"></span>
                             <span class="color gris"
                                 onclick="cambiarImagen('legging1','../images/leggings/legging-gris.jpg')"></span>
-                            <!-- <span class="color rojo color-nuevo"
-                                onclick="cambiarImagen('legging1','../images/leggings/legging-rojo.jpeg')"></span> -->
                         </div>
                         <button class="btn-agregar-carrito"
                             onclick="abrirModal('Legging Cintura V','LEGGINGKW-001',['CH','M','L','XL'],[{nombre:'Azul Rey',bg:'#214BD1', noTallas:['XL']},
@@ -173,15 +170,14 @@
                         <p class="descripcion">Legging acampanado · Cintura V · Tela súper soft (alta suavidad y
                             elasticidad) · Estiliza la figura</p>
                         <p><strong>Tallas:</strong> CH - XL</p>
-                        <p class="ultimas-piezas"><strong>NUEVOS COLORES</strong></p>
                         <div class="colores">
+                            <!-- <span class="color cafe color-nuevo"
+                                onclick="cambiarImagen('legging2','../images/leggings/legging-flare-cafe.jpeg')"></span> -->
                             <span class="color verde-jade"
                                 onclick="cambiarImagen('legging2','../images/leggings/legging-flare-esmeralda.jpeg')"></span>
                             <span class="color vino"
                                 onclick="cambiarImagen('legging2','../images/leggings/legging-flare-vino.jpeg')"></span>
-                            <!-- <span class="color cafe color-nuevo"
-                                onclick="cambiarImagen('legging2','../images/leggings/legging-flare-cafe.jpeg')"></span> -->
-                            <span class="color negro color-nuevo"
+                            <span class="color negro"
                                 onclick="cambiarImagen('legging2','../images/leggings/legging-flare-negro.jpeg')"></span>
                         </div>
                         <!-- <button class="btn-agregar-carrito"
@@ -250,10 +246,32 @@
                     </div>
                 </div>
             </div> -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card producto border-0">
+                    <img id="pantayoga1" src="../images/pantalones/pantalon-yoga-negro.jpg" class="card-img-top"
+                    alt="Pantalón yoga negro">
+                    <div class="card-body">
+                        <h5>Pantalón Yoga</h5>
+                        <p class="precio" data-nombre="Pantalón Yoga"></p>
+                        <p class="descripcion">Cintura alta · Tela stretch suave · Corte ajustado con libertad de
+                            movimiento · Tejido de secado rápido.</p>
+                            <p><strong>Tallas:</strong> CH - L</p>
+                            <div class="colores">
+                                <span class="color negro"
+                                onclick="cambiarImagen('pantayoga1','../images/pantalones/pantalon-yoga-negro.jpg')"></span>
+                                <span class="color gris-oxford"
+                                onclick="cambiarImagen('pantayoga1','../images/pantalones/pantalon-yoga-gris-oxford.jpg')"></span>
+                                <span class="color azul-marino"
+                                onclick="cambiarImagen('pantayoga1','../images/pantalones/pantalon-yoga-azul.jpg')"></span>
+                            </div>
+                            <button class="btn-agregar-carrito"
+                            onclick="abrirModal('Pantalón Yoga','YOGAPAN-001',['CH','M','L'],[{nombre:'Negro',bg:'#000000'},{nombre:'Gris Oxford',bg:'#808080'},{nombre:'Azul Marino',bg:'#2a385b'}])">+
+                            Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
         </div>
-    </section>
-
-    
+    </section>    
 
     <div class="text-center mt-5 pt-2" id="nav-productos" style="display: flex; justify-content: center; gap: 20px; align-items: center; flex-wrap: wrap;">
         <a onclick="history.back()" class="btn-volver-inicio" style="cursor:pointer;">
@@ -650,7 +668,7 @@
 
     <script>
         window.addEventListener('scroll', () => {
-            const navbar = document.querySelector('.navbar');
+            const navbar = document.querySelector('.sant-header');
 
             if (window.scrollY > 40) {
                 navbar.classList.add('shrink');
