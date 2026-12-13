@@ -1,0 +1,388 @@
+/* ══════════════════════════════════════════════════════
+   categorias.css — Sección de categorías desplegables
+   Partes altas · Partes bajas · Conjuntos
+   ══════════════════════════════════════════════════════ */
+
+/* ── Contenedor principal ── */
+.sant-categorias {
+    width: 100%;
+    padding: 48px 0 40px;
+    background: #fafaf9;
+    border-top: 1px solid #ede9e4;
+    border-bottom: 1px solid #ede9e4;
+}
+
+.sant-categorias-titulo {
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 32px;
+}
+
+/* ── Fila horizontal de las 3 categorías ── */
+.sant-categorias-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ── Cada bloque de categoría ── */
+.sant-cat-bloque {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* Separador entre bloques */
+.sant-cat-bloque + .sant-cat-bloque {
+    border-left: 1px solid #e8e4df;
+}
+
+/* ── Foto de cada categoría ── */
+.sant-cat-foto {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    max-height: 320px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease, opacity 0.3s ease;
+}
+
+.sant-cat-foto-wrap {
+    width: 100%;
+    overflow: hidden;
+    background: #e8e4df;
+    position: relative;
+}
+
+/* Overlay sutil sobre la foto */
+.sant-cat-foto-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.18) 100%);
+    pointer-events: none;
+}
+
+.sant-cat-bloque:hover .sant-cat-foto {
+    transform: scale(1.04);
+    opacity: 0.95;
+}
+
+/* ── Botón principal de categoría ── */
+.sant-cat-btn {
+    width: 100%;
+    padding: 16px 12px 14px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    transition: color 0.2s, background 0.2s;
+    border-top: 2px solid transparent;
+    position: relative;
+    z-index: 1;
+}
+
+.sant-cat-btn:hover,
+.sant-cat-btn.abierto {
+    color: #1a1a1a;
+    background: #fff;
+    border-top-color: #1a1a1a;
+}
+
+/* Icono flecha */
+.sant-cat-flecha {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+    color: #888;
+    flex-shrink: 0;
+}
+
+.sant-cat-btn.abierto .sant-cat-flecha {
+    transform: rotate(180deg);
+    color: #1a1a1a;
+}
+
+/* ── Panel desplegable ── */
+.sant-cat-panel {
+    width: 100%;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+    opacity: 0;
+    background: #ffffff;
+    border-top: 1px solid #e8e4df;
+}
+
+.sant-cat-panel.abierto {
+    max-height: 500px;
+    opacity: 1;
+}
+
+/* Lista de subcategorías */
+.sant-cat-lista {
+    list-style: none;
+    margin: 0;
+    padding: 8px 0 16px;
+}
+
+.sant-cat-lista li {
+    text-align: center;
+}
+
+.sant-cat-lista a {
+    display: block;
+    padding: 9px 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #555;
+    text-decoration: none;
+    transition: color 0.2s, background 0.2s, letter-spacing 0.2s;
+}
+
+.sant-cat-lista a:hover {
+    color: #1a1a1a;
+    background: #f5f3f1;
+    letter-spacing: 2.2px;
+}
+
+/* ── Conjuntos: sin submenú, solo el botón como enlace ── */
+.sant-cat-btn-link {
+    display: block;
+    width: 100%;
+    padding: 16px 12px 14px;
+    background: transparent;
+    border: none;
+    border-top: 2px solid transparent;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    text-decoration: none;
+    text-align: center;
+    transition: color 0.2s, background 0.2s, border-top-color 0.2s;
+}
+
+.sant-cat-btn-link:hover {
+    color: #1a1a1a;
+    background: #fff;
+    border-top-color: #1a1a1a;
+}
+
+/* ══════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════ */
+
+/* Tablet: compactar un poco */
+@media (max-width: 768px) {
+    .sant-categorias {
+        padding: 36px 0 32px;
+    }
+
+    .sant-categorias-row {
+        gap: 0;
+        padding: 0 12px;
+        max-width: 100%;
+    }
+
+    .sant-cat-foto {
+        max-height: 220px;
+    }
+
+    .sant-cat-btn,
+    .sant-cat-btn-link {
+        font-size: 9px;
+        letter-spacing: 1.8px;
+        padding: 13px 8px 12px;
+        gap: 5px;
+    }
+
+    .sant-cat-lista a {
+        font-size: 9px;
+        letter-spacing: 1.4px;
+        padding: 8px 10px;
+    }
+}
+
+/* Móvil: se apilan verticalmente */
+@media (max-width: 500px) {
+    .sant-categorias {
+        padding: 28px 0 24px;
+    }
+
+    .sant-categorias-row {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0;
+        gap: 0;
+    }
+
+    .sant-cat-bloque + .sant-cat-bloque {
+        border-left: none;
+        border-top: 1px solid #e8e4df;
+    }
+
+    .sant-cat-foto {
+        max-height: 200px;
+        aspect-ratio: 16 / 7;
+        width: 100%;
+        object-position: center 30%;
+    }
+
+    .sant-cat-foto-wrap {
+        width: 100%;
+    }
+
+    .sant-cat-btn,
+    .sant-cat-btn-link {
+        font-size: 10px;
+        letter-spacing: 2px;
+        padding: 14px 16px;
+        justify-content: space-between;
+    }
+
+    .sant-cat-lista a {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-align: left;
+        padding: 10px 24px;
+    }
+}
+
+/* Portada: cuadrícula 2 x 2 de categorías clicables */
+.sant-categorias {
+    padding: 52px 20px;
+    background: #fff;
+    border: 0;
+}
+
+.sant-categorias-titulo {
+    margin-bottom: 28px;
+    color: #1a1a1a;
+    font-family: 'Caviar Dreams', sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: none;
+}
+
+.sant-categorias-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 920px;
+    padding: 0;
+}
+
+.sant-cat-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.25 / 1;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: #e8e4df;
+    cursor: pointer;
+    text-align: left;
+}
+
+.sant-cat-btn::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.48), transparent 68%);
+    pointer-events: none;
+}
+
+.sant-cat-foto {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.sant-cat-btn span {
+    position: absolute;
+    z-index: 1;
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.sant-cat-btn:hover .sant-cat-foto,
+.sant-cat-btn:focus-visible .sant-cat-foto {
+    transform: scale(1.04);
+}
+
+.sant-cat-btn:focus-visible {
+    outline: 2px solid #1a1a1a;
+    outline-offset: 3px;
+}
+
+.best-sellers-results {
+    scroll-margin-top: var(--navbar-height, 72px);
+}
+
+.best-sellers-results-title {
+    margin: 20px 0 0;
+    font-size: 28px;
+    text-align: center;
+}
+
+@media (max-width: 500px) {
+    .sant-categorias {
+        padding: 36px 16px;
+    }
+
+    .sant-categorias-row {
+        gap: 10px;
+    }
+
+    .sant-cat-btn {
+        aspect-ratio: 0.92 / 1;
+    }
+
+    .sant-cat-btn span {
+        right: 8px;
+        bottom: 12px;
+        left: 8px;
+        font-size: 10px;
+        letter-spacing: 1.3px;
+    }
+}

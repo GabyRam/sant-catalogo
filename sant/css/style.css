@@ -9,7 +9,7 @@ html {
 
 /* ── Offset dinámico: JS mide la navbar real y actualiza --navbar-height ── */
 :root {
-    --navbar-height: 120px;
+    --navbar-height: 72px;
 }
 
 section[id] {

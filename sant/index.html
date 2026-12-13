@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 
 <head>
@@ -20,71 +20,35 @@
     <link rel="stylesheet" href="css/productos.css">
     <link rel="stylesheet" href="css/carrito.css">
     <link rel="stylesheet" href="css/banner.css">
+    <link rel="stylesheet" href="css/categorias.css">
 
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
-    <nav class="navbar bg-white sticky-top shadow-sm">
-        <div class="container">
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCatalogo">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="navbar-logos">
-                <a class="navbar-brand" href="nueva-coleccion.html">
-                    <img src="images/logos/LOGO SANT_BLACK.png" alt="SANT Activewear" class="logo-img">
-                </a>
-            </div>
-
-            <button class="carrito-navbar-btn" onclick="toggleCarrito()">
-                <img src="images/carrito.png" alt="Carrito">
-                <span class="carrito-badge" id="carritoBadge">0</span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbarCatalogo">
-                <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link nav-nueva-coleccion" href="nueva-coleccion.html">✦ Lo nuevo ✦</a></li>
-                    <!-- <li><a href="lifestyle.html">Lifestyle</a></li> -->
-                    <li class="nav-item"><a class="nav-link" href="catalogo/bikers.html">Bikers</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/calcetas.html">Calcetas</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/chamarras.html">Chamarras</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/crop-tops.html">Crop Tops</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/falda-teniss.html">Falda Tenis</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/jumper.html">Jumper</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/leggings.html">Leggings</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/pantalon-yoga.html">Pantalón Yoga</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/playeras.html">Playeras</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/shorts.html">Shorts</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/tops.html">Tops</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo/vestidos.html">Vestidos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
-                    <li class="nav-item"><a class="nav-link" href="nosotros.html#contacto">Contacto</a></li>
-                </ul>
-            </div>
-
-        </div>
-    </nav>
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+         HEADER PRINCIPAL
+         â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+        <div data-sant-navbar></div>
 
     <!-- HERO -->
     <section class="hero-collage" data-collection="main">
         <div class="hero-overlay"></div>
         <div class="hero-content">
-            <h1 class="brand-name">SANT ACTIVEWEAR</h1>
+            <!-- <h1 class="brand-name">SANT ACTIVEWEAR</h1>
             <div class="brand-divider">
                 <span></span>
                 <svg class="brand-star" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                     <path d="M10 0 L10.9 9.1 L20 10 L10.9 10.9 L10 20 L9.1 10.9 L0 10 L9.1 9.1 Z" />
                 </svg>
                 <span></span>
-            </div>
+            </div> -->
         </div>
     </section>
 
     <!-- Lo nuevo -->
-    <section class="nueva-coleccion">
+    <!-- <section class="nueva-coleccion">
         <div class="nueva-coleccion-banner">
             <div class="nueva-coleccion-contenido">
                 <p class="nueva-coleccion-eyebrow">New Arrivals</p>
@@ -93,10 +57,41 @@
                 <a href="nueva-coleccion.html" class="nueva-coleccion-btn">Descubrir novedades</a>
             </div>
         </div>
-    </section>
+    </section> -->
 
+
+    <!-- LO MÁS VENDIDO -->
+    <section class="sant-categorias" aria-labelledby="mas-vendido-titulo">
+        <h2 class="sant-categorias-titulo" id="mas-vendido-titulo">Lo más vendido</h2>
+
+        <div class="sant-categorias-row">
+            <button class="sant-cat-btn" type="button" aria-expanded="false" aria-controls="mas-vendidos-resultados"
+                onclick="mostrarMasVendidos('partes-altas', this)">
+                <img class="sant-cat-foto" src="images/tops/top-rosa-claro.jpg" alt="">
+                <span>Partes altas</span>
+            </button>
+            <button class="sant-cat-btn" type="button" aria-expanded="false" aria-controls="mas-vendidos-resultados"
+                onclick="mostrarMasVendidos('partes-bajas', this)">
+                <img class="sant-cat-foto" src="images/leggings/legging-negro-V.jpg" alt="">
+                <span>Partes bajas</span>
+            </button>
+            <button class="sant-cat-btn" type="button" aria-expanded="false" aria-controls="mas-vendidos-resultados"
+                onclick="mostrarMasVendidos('conjuntos', this)">
+                <img class="sant-cat-foto" src="images/jumpers/jumper-negro.jpg" alt="">
+                <span>Conjuntos</span>
+            </button>
+            <button class="sant-cat-btn" type="button" aria-expanded="false" aria-controls="mas-vendidos-resultados"
+                onclick="mostrarMasVendidos('calcetas', this)">
+                <img class="sant-cat-foto" src="images/calcetas/calceta-1966.jpg" alt="">
+                <span>Calcetas</span>
+            </button>
+        </div>
+    </section>
+    <!-- /LO MÁS VENDIDO -->
+    <div class="best-sellers-results" id="mas-vendidos-resultados" hidden>
+        <h2 class="best-sellers-results-title" id="mas-vendidos-subtitulo" aria-live="polite"></h2>
     <!-- TOPS -->
-    <section id="tops" class="container py-5">
+    <section id="tops" class="container py-5 best-sellers-producto" data-best-category="partes-altas" hidden>
         <h2 class="text-center mb-5">Tops</h2>
         <div class="row g-4">
 
@@ -206,7 +201,7 @@
     </section>
 
     <!-- CROP TOPS -->
-    <section id="croptops" class="container py-5">
+    <section id="croptops" class="container py-5 best-sellers-producto" data-best-category="partes-altas" hidden>
         <h2 class="text-center mb-5">Crop Tops</h2>
         <div class="row g-4">
 
@@ -252,7 +247,7 @@
     </section>
 
     <!-- LEGGINGS -->
-    <section id="leggings" class="container py-5">
+    <section id="leggings" class="container py-5 best-sellers-producto" data-best-category="partes-bajas" hidden>
         <h2 class="text-center mb-5">Leggings</h2>
         <div class="row g-4">
 
@@ -311,7 +306,7 @@
     </section>
 
     <!-- PANTALÓN YOGA -->
-    <section id="pantalon-yoga" class="container py-5">
+    <section id="pantalon-yoga" class="container py-5 best-sellers-producto" data-best-category="partes-bajas" hidden>
         <h2 class="text-center mb-5">Pantalón Yoga</h2>
         <div class="row g-4">
 
@@ -344,7 +339,7 @@
     </section>
 
     <!-- BIKERS -->
-    <section id="bikers" class="container py-5">
+    <section id="bikers" class="container py-5 best-sellers-producto" data-best-category="partes-bajas" hidden>
         <h2 class="text-center mb-5">Bikers</h2>
         <div class="row g-4">
 
@@ -377,7 +372,7 @@
     </section>
 
     <!-- SHORTS -->
-    <section id="shorts" class="container py-5">
+    <section id="shorts" class="container py-5 best-sellers-producto" data-best-category="partes-bajas" hidden>
         <h2 class="text-center mb-5">Shorts</h2>
         <div class="row g-4">
 
@@ -411,7 +406,7 @@
     </section>
 
     <!-- PLAYERAS -->
-    <section id="playeras" class="container py-5">
+    <section id="playeras" class="container py-5 best-sellers-producto" data-best-category="partes-altas" hidden>
         <h2 class="text-center mb-5">Playeras</h2>
         <div class="row g-4">
 
@@ -448,7 +443,7 @@
     </section>
 
     <!-- FALDA TENIS -->
-    <section id="falda-tenis" class="container py-5">
+    <section id="falda-tenis" class="container py-5 best-sellers-producto" data-best-category="partes-bajas" hidden>
         <h2 class="text-center mb-5">Falda Tenis</h2>
         <div class="row g-4">
 
@@ -484,7 +479,7 @@
     </section>
 
     <!-- CHAMARRAS -->
-    <section id="chamarras" class="container py-5">
+    <section id="chamarras" class="container py-5 best-sellers-producto" data-best-category="partes-altas" hidden>
         <h2 class="text-center mb-5">Chamarras</h2>
         <div class="row g-4">
 
@@ -569,7 +564,7 @@
         </div>
     </section>
 
-    <section id="jumper" class="container py-5">
+    <section id="jumper" class="container py-5 best-sellers-producto" data-best-category="conjuntos" hidden>
         <h2 class="text-center mb-5">Jumper</h2>
         <div class="row g-4">
 
@@ -606,7 +601,7 @@
     </section>
 
     <!-- CALCETAS -->
-    <section id="calcetas" class="container py-5">
+    <section id="calcetas" class="container py-5 best-sellers-producto" data-best-category="calcetas" hidden>
         <h2 class="text-center mb-5">Calcetas</h2>
         <div class="row g-4">
 
@@ -746,6 +741,7 @@
 
         </div>
     </section>
+    </div>
 
     <!-- FOOTER -->
     <footer class="sant-footer">
@@ -1120,21 +1116,33 @@
     </div>
 
     <script>
-        window.addEventListener('scroll', () => {
-            const navbar = document.querySelector('.sant-header');
+        function mostrarMasVendidos(categoria, boton) {
+            var resultados = document.getElementById('mas-vendidos-resultados');
+            var subtitulo = document.getElementById('mas-vendidos-subtitulo');
+            var secciones = document.querySelectorAll('.best-sellers-producto');
+            var botones = document.querySelectorAll('.sant-cat-btn');
 
-            if (window.scrollY > 40) {
-                navbar.classList.add('shrink');
-            } else {
-                navbar.classList.remove('shrink');
-            }
-        });
+            secciones.forEach(function(seccion) {
+                seccion.hidden = seccion.dataset.bestCategory !== categoria;
+            });
+            botones.forEach(function(elemento) {
+                var seleccionado = elemento === boton;
+                elemento.setAttribute('aria-expanded', String(seleccionado));
+                elemento.classList.toggle('seleccionado', seleccionado);
+            });
+
+            subtitulo.textContent = 'Lo más vendido: ' + boton.textContent.trim();
+            resultados.hidden = false;
+            resultados.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
     </script>
+
 
     <!-- SCRIPTS — siempre al final, en este orden -->
     <script src="js/carrito.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/navbar.js"></script>
+    <script src="js/site-navbar.js"></script>
     <script src="js/script.js"></script>
 </body>
 

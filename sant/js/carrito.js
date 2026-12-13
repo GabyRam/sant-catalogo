@@ -87,12 +87,12 @@ async function guardarPedido(nombre, telefono) {
 // ── Supabase: reservar stock ───────────────────────────────────
 async function reservarStock(items) {
     try {
-        const payload = items.map(item => ({
-            codigo: item.codigo,
-            talla: item.talla,
-            color: item.color,
+        const payload = items.flatMap(item => (item.componentes || [item]).map(componente => ({
+            codigo: componente.codigo,
+            talla: componente.talla,
+            color: componente.color,
             cantidad: item.cantidad
-        }));
+        })));
         await fetch(`${SUPABASE_URL}/rest/v1/rpc/reservar_stock`, {
             method: 'POST',
             headers: {
@@ -529,6 +529,35 @@ function confirmarAgregar() {
     }, 400);
 }
 
+function agregarSetSeleccionado(set, cantidad) {
+    const existente = carrito.find(item =>
+        item.codigo === set.codigo &&
+        item.componentes?.length === set.componentes.length &&
+        item.componentes.every((componente, index) =>
+            componente.codigo === set.componentes[index].codigo &&
+            componente.talla === set.componentes[index].talla &&
+            componente.color === set.componentes[index].color
+        )
+    );
+
+    if (existente) {
+        if (set.stock !== null) existente.stock = existente.cantidad + set.stock;
+        existente.cantidad += cantidad;
+    } else {
+        carrito.push({ ...set, cantidad });
+    }
+
+    guardarCarrito();
+    renderCarrito();
+    actualizarBadge();
+    setTimeout(() => {
+        if (!document.getElementById('carritoPanel').classList.contains('abierto')) {
+            document.getElementById('carritoPanel').classList.add('abierto');
+            document.getElementById('carritoBackdrop').classList.add('visible');
+        }
+    }, 400);
+}
+
 // ── Calcular total con promo calcetas ─────────────────────────
 function calcularTotal(carrito) {
     let totalOtros = 0, unidades = [];
@@ -576,11 +605,16 @@ function renderCarrito() {
     btnWA.disabled = false;
     cont.innerHTML = promoHtml + carrito.map((item, i) => {
         const esCalceta = CALCETAS.includes(item.nombre);
+        const componentesHtml = item.componentes
+            ? `<div class="carrito-item-set-componentes">${item.componentes.map(componente =>
+                `<span>${componente.nombre}: Talla ${componente.talla} · Color ${componente.color}</span>`
+            ).join('')}</div>`
+            : `<div class="carrito-item-detalle">Talla: ${item.talla} · Color: ${item.color}</div>`;
         return `<div class="carrito-item"><div class="carrito-item-info">
       <div class="carrito-item-nombre">${item.nombre}</div>
       <div class="carrito-item-codigo">${item.codigo}</div>
-      <div class="carrito-item-precio">${esCalceta ? `1 x $${CALCETAS_PRECIOS[item.nombre]} · 2 x $100` : '$' + item.precio + ' MXN'}</div>
-      <div class="carrito-item-detalle">Talla: ${item.talla} · Color: ${item.color}</div>
+      <div class="carrito-item-precio">${esCalceta ? `1 x $${CALCETAS_PRECIOS[item.nombre]} · 2 x $100` : '$' + item.precio + ' MXN'}${item.componentes ? ' / conjunto' : ''}</div>
+      ${componentesHtml}
       <div class="carrito-item-acciones">
         <div class="carrito-item-cant">
           <button onclick="cambiarCantidadItem(${i}, -1)">−</button>
@@ -735,8 +769,13 @@ function enviarWhatsApp() {
         const subtotal = esCalceta
             ? CALCETAS_PRECIOS[item.nombre] * item.cantidad
             : item.precio * item.cantidad;
+        const componentes = item.componentes
+            ? `<small>${item.componentes.map(componente =>
+                `${componente.nombre}: T.${componente.talla} / ${componente.color}`
+            ).join('<br>')}</small>`
+            : `T.${item.talla}${item.color !== '—' ? ' / ' + item.color : ''}`;
         return `<div class="envio-resumen-item">
-      <span>${item.cantidad}x ${item.nombre} — T.${item.talla}${item.color !== '—' ? ' / ' + item.color : ''}</span>
+      <span>${item.cantidad}x ${item.nombre}<br>${componentes}</span>
       <span>$${subtotal.toLocaleString('es-MX')}</span>
     </div>`;
     }).join('');
@@ -885,10 +924,17 @@ async function submitEntregaPersonal() {
         const esCalceta = CALCETAS.includes(item.nombre);
         msg += `${i + 1}. ${item.nombre}\n`;
         msg += `   Codigo: ${item.codigo}\n`;
-        msg += `   Talla: ${item.talla} - Color: ${item.color} - Cantidad: ${item.cantidad}`;
-        msg += esCalceta
-            ? ` - Precio: 1x$${CALCETAS_PRECIOS[item.nombre]} / 2x$100`
-            : ` - Precio: $${item.precio} c/u`;
+        if (item.componentes) {
+            item.componentes.forEach(componente => {
+                msg += `   ${componente.nombre} (${componente.codigo}): Talla ${componente.talla} - Color ${componente.color}\n`;
+            });
+            msg += `   Cantidad: ${item.cantidad} conjunto(s) - Precio: $${item.precio} por conjunto`;
+        } else {
+            msg += `   Talla: ${item.talla} - Color: ${item.color} - Cantidad: ${item.cantidad}`;
+            msg += esCalceta
+                ? ` - Precio: 1x$${CALCETAS_PRECIOS[item.nombre]} / 2x$100`
+                : ` - Precio: $${item.precio} c/u`;
+        }
         msg += '\n\n';
     });
     if (pares > 0 && ahorro > 0)
@@ -960,10 +1006,17 @@ async function submitEnvioYWhatsApp() {
         const esCalceta = CALCETAS.includes(item.nombre);
         msg += `${i + 1}. ${item.nombre}\n`;
         msg += `   Codigo: ${item.codigo}\n`;
-        msg += `   Talla: ${item.talla} - Color: ${item.color} - Cantidad: ${item.cantidad}`;
-        msg += esCalceta
-            ? ` - Precio: 1x$${CALCETAS_PRECIOS[item.nombre]} / 2x$100`
-            : ` - Precio: $${item.precio} c/u`;
+        if (item.componentes) {
+            item.componentes.forEach(componente => {
+                msg += `   ${componente.nombre} (${componente.codigo}): Talla ${componente.talla} - Color ${componente.color}\n`;
+            });
+            msg += `   Cantidad: ${item.cantidad} conjunto(s) - Precio: $${item.precio} por conjunto`;
+        } else {
+            msg += `   Talla: ${item.talla} - Color: ${item.color} - Cantidad: ${item.cantidad}`;
+            msg += esCalceta
+                ? ` - Precio: 1x$${CALCETAS_PRECIOS[item.nombre]} / 2x$100`
+                : ` - Precio: $${item.precio} c/u`;
+        }
         msg += '\n\n';
     });
     if (pares > 0 && ahorro > 0)
@@ -1122,7 +1175,9 @@ async function consultarPedido() {
             <div class="pedido-item-row">
                 <div>
                     <div class="pedido-item-nombre">${item.nombre}</div>
-                    <div class="pedido-item-detalle">Talla: ${item.talla} · Color: ${item.color} · Cant: ${item.cantidad}</div>
+                    <div class="pedido-item-detalle">${item.componentes
+                        ? item.componentes.map(componente => `${componente.nombre}: Talla ${componente.talla} · Color ${componente.color}`).join('<br>')
+                        : `Talla: ${item.talla} · Color: ${item.color}`} · Cant: ${item.cantidad}</div>
                 </div>
                 <div class="pedido-item-precio">$${(item.precio * item.cantidad).toLocaleString('es-MX')}</div>
             </div>`).join('');

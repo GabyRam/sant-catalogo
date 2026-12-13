@@ -570,7 +570,7 @@ if (btnTop) {
 
 // ── Offset dinámico de navbar para scroll-margin-top ──
 function actualizarNavbarHeight() {
-    const navbar = document.querySelector('nav.navbar');
+    const navbar = document.querySelector('.sant-header');
     if (navbar) {
         const altura = navbar.getBoundingClientRect().height;
         document.documentElement.style.setProperty('--navbar-height', altura + 'px');
@@ -580,7 +580,7 @@ function actualizarNavbarHeight() {
 actualizarNavbarHeight();
 window.addEventListener('resize', actualizarNavbarHeight);
 window.addEventListener('load', actualizarNavbarHeight);
-const logoImg = document.querySelector('nav.navbar .logo-img');
+const logoImg = document.querySelector('.sant-header .logo-img');
 if (logoImg) logoImg.addEventListener('load', actualizarNavbarHeight);
 
 // ── Scroll suave manual con offset de navbar ──
@@ -594,7 +594,7 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
 
         e.preventDefault();
 
-        const navbar = document.querySelector('nav.navbar');
+        const navbar = document.querySelector('.sant-header');
         const navbarH = navbar ? navbar.getBoundingClientRect().height : 0;
         const targetTop = target.getBoundingClientRect().top + window.scrollY - navbarH;
 

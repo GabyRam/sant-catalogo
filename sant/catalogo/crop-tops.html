@@ -28,43 +28,7 @@
 
 <body>
 
-    <!-- NAVBAR -->
-    <!-- NAVBAR -->
-    <nav class="navbar sant-header sticky-top bg-white shadow-sm">
-        <div class="sant-header-inner">
-
-            <a class="navbar-brand" href="../nueva-coleccion.html">
-                <img src="../images/logos/LOGO SANT_BLACK.png"
-                    alt="SANT Activewear"
-                    class="logo-img">
-            </a>
-
-            <ul class="sant-menu-horizontal">
-                <li><a class="nav-link nav-nueva-coleccion" href="../nueva-coleccion.html">Lo nuevo</a></li>
-                <li><a class="nav-link" href="bikers.html">Bikers</a></li>
-                <li><a class="nav-link" href="calcetas.html">Calcetas</a></li>
-                <li><a class="nav-link" href="chamarras.html">Chamarras</a></li>
-                <li><a class="nav-link" href="crop-tops.html">Crop Tops</a></li>
-                <li><a class="nav-link" href="falda-teniss.html">Falda Tenis</a></li>
-                <li><a class="nav-link" href="jumper.html">Jumper</a></li>
-                <li><a class="nav-link" href="leggings.html">Leggings</a></li>
-                <li><a class="nav-link" href="playeras.html">Playeras</a></li>
-                <li><a class="nav-link" href="shorts.html">Shorts</a></li>
-                <li><a class="nav-link" href="tops.html">Tops</a></li>
-                <li><a class="nav-link" href="vestidos.html">Vestidos</a></li>
-                <li><a class="nav-link" href="../nosotros.html">Nosotros</a></li>
-                <li><a class="nav-link" href="../nosotros.html#contacto">Contacto</a></li>
-            </ul>
-
-            <button class="carrito-navbar-btn"
-                    onclick="toggleCarrito()"
-                    aria-label="Abrir carrito">
-                <img src="../images/carrito.png" alt="">
-                <span class="carrito-badge" id="carritoBadge">0</span>
-            </button>
-
-        </div>
-    </nav>
+    <div data-sant-navbar></div>
 
     <!-- HERO -->
     <section class="hero-collage" data-collection="crop-tops">
@@ -520,22 +484,12 @@
 
     </div>
 
-    <script>
-        window.addEventListener('scroll', () => {
-            const navbar = document.querySelector('.sant-header');
-
-            if (window.scrollY > 40) {
-                navbar.classList.add('shrink');
-            } else {
-                navbar.classList.remove('shrink');
-            }
-        });
-    </script>
 
     <!-- SCRIPTS — siempre al final, en este orden -->
     <script src="../js/carrito.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/navbar.js"></script>
+    <script src="../js/site-navbar.js"></script>
     <script src="../js/script.js"></script>
 
 </body>
